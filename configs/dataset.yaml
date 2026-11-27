@@ -1,0 +1,20 @@
+version: 3
+split_seed: 42
+classes: [cardboard, glass, metal, paper, plastic]
+trashnet:
+  splits: {train: 0.70, validation: 0.15, test: 0.15}
+realwaste:
+  splits: {adaptation: 0.50, validation: 0.20, test: 0.30}
+personal:
+  split: test
+  minimum_supported_images: 100
+  target_supported_images: 150
+  unsupported_split: unknown_test
+unknown:
+  splits: {unknown_validation: 0.30, unknown_test: 0.70}
+  unsupported:
+    realwaste: [food organics, vegetation, textile]
+  ambiguous:
+    realwaste: [miscellaneous trash]
+    trashnet: [trash]
+group_by_object_when_known: true

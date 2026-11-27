@@ -1,0 +1,12 @@
+image_size: 224
+batch_size: 32
+max_epochs: 30
+optimizer: AdamW
+scratch_lr: 0.001
+finetune_lr: 0.0001
+weight_decay: 0.0001
+early_stopping_patience: 5
+selection_metric: macro_f1
+exploration_seed: 42
+final_seeds: [42, 123, 2027]
+reference_model: mobilenet_v3_small_pretrained
