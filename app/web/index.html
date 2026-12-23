@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WasteSorter AI</title><link rel="stylesheet" href="style.css">
+<header><div><a href="#home" class="logo"><svg viewBox="0 0 80 42" width="60"><path fill="#16824c" d="M0 1H16L31 41H15ZM32 1H48L63 41H47Z"/><path fill="#84c52e" d="M15 41H31L48 1H32ZM47 41H63L79 1H63Z"/></svg>WasteSorter<sup>AI</sup></a>
+<nav><a href="#scan">Scan</a><a href="#compare">Compare</a><a href="#experiments">Experiments</a><a href="#about">About</a></nav>
+<div class="row"><span id="local">Connecting…</span><button id="theme" aria-label="Toggle theme">☾</button><button id="settings" aria-label="Settings">⚙</button></div></div></header>
+<main><p id="error" role="alert" hidden></p>
+<section id="home" hidden><small>WASTESORTER AI / LOCAL VISION</small><h1>One item. Five materials.</h1><p>Scan a single item, inspect the evidence behind its classification, and compare 13 model configurations trained on waste photographs.</p><div class="row"><a class="primary button" href="#scan">Open scanner →</a><a href="#experiments">Explore results ↗</a></div><div id="materials"></div></section>
+<section id="scan"><div class="heading"><h1>Material scanner</h1><div class="switch"><button id="live">◉　Live camera</button><button id="upload">⇧　Upload image</button></div></div>
+<div id="modes" class="row">
+<select id="strategy" aria-label="Scan method"><option value="smart">Smart Scan</option><option value="standard">Standard Scan</option></select>
+<button id="calibrate" disabled>Calibrate background</button>
+<span id="hint">Start with empty hands. Keep the camera still.</span>
+</div>
+<div class="grid"><div><div id="stage">
+<div id="empty"><b>Place one item inside the guide</b><p>Use even lighting and a plain background.</p><button id="start" class="primary">Start camera</button></div>
+<div id="feed" hidden><video muted playsinline></video><div id="guide"></div><span>● LIVE</span><span>Fixed guide</span></div>
+<img id="photo" hidden alt="Scan input">
+<div id="controls" hidden><select id="cameras" aria-label="Camera"></select><button id="freeze">Ⅱ　Freeze frame</button><button id="stop">■　Stop camera</button></div>
+</div><input type="file" accept="image/png,image/jpeg" hidden id="file">
+<div id="preview" hidden><canvas id="input"></canvas><div><b>Classifier crop</b><br>Check that the item fills the crop. Hands and movement can trigger scans.</div></div>
+<details><summary>Recent scans <span id="count">(0)</span></summary><div id="history"></div><button id="clear">Clear history</button></details></div>
+<article><small>MATERIAL ESTIMATE</small><div id="result" aria-live="polite"></div><hr><h2>Class scores</h2><div id="bars"></div><p id="note"></p>
+<div class="actions"><button class="primary" id="explain">◎　Explain prediction</button><button id="compareBtn">◇　Compare models</button></div></article></div>
+<footer><span id="model"></span><span id="speed"></span></footer></section>
+<section id="compare" hidden>
+<h1>Compare models</h1>
+<div class="row"><button id="pick">Upload image</button>
+<button class="primary" id="allModels" disabled>Compare all models</button>
+<span id="progress" role="status"></span></div>
+<div class="summary"><img id="sample" hidden alt="Comparison input">
+<div id="consensus" hidden><small>TOP-CLASS AGREEMENT</small><h2 id="agreement"></h2>
+<div id="votes"></div><p class="warn" id="disagreement"></p>
+<details><summary>Experimental ensemble</summary><h2 id="soft"></h2>
+<p>Equal mean of raw class probabilities. No calibration or rejection. On RealWaste validation, macro F1 was 63.36% versus 80.93% for the deployed checkpoint.</p></details>
+</div></div>
+<div id="matrix" hidden><h2>All configurations</h2>
+<p>Each configuration votes once, including uncertain top guesses. Related models can share errors. Agreement is not a probability of correctness.</p>
+<div class="scroll"><table><thead><tr><th>Configuration</th><th>Top guess</th><th>Score</th><th>Policy</th><th>Inference</th><th>Inspect</th></tr></thead><tbody id="runs"></tbody></table></div>
+<p>Inference timing excludes loading, image preparation and network time. Uncalibrated scores can be overconfident.</p></div>
+<div class="row" id="pairHead"><h2>Side by side</h2><button id="explainPair" disabled>Explain predictions</button>
+<select id="pairTarget" aria-label="Grad-CAM class"><option value="">Each predicted class</option></select></div>
+<div class="pair"></div></section>
+<section id="experiments" hidden><h1>Experiments</h1><div class="row"><select id="table" aria-label="Experiment"></select><input type="search" placeholder="Filter results" id="search"></div><div id="report"></div></section>
+<section id="about" hidden><h1>About WasteSorter</h1><article><h2>How it works</h2><p>MobileNetV3-Large learned from TrashNet and was adapted with 386 RealWaste images. The deployed seed-42 checkpoint uses 224 × 224 letterboxing and temperature scaling.</p><p id="policy"></p><h2>One dominant item</h2><p>The fixed guide crops the camera image. The model cannot locate objects or confirm that waste is present. People and unsupported items can receive confident predictions. Check the material manually.</p><h2>Local processing</h2><p>Photos go to the local Python process. Recent uploads and frozen frames stay in this tab until cleared or refreshed. Grad-CAM highlights regions associated with a score and cannot prove correctness.</p></article></section></main>
+<dialog id="prefs"><button onclick="this.parentNode.close()">Close ×</button><h2>Inference device</h2><select id="device"></select></dialog>
+<dialog id="cam"><button onclick="this.parentNode.close()">Close ×</button><h2>Grad-CAM</h2><select id="target" aria-label="Explain class"></select><select id="view"><option>Overlay</option><option>Heatmap</option><option>Original</option></select><img id="map" alt="Explanation"><p id="caption"></p></dialog>
+<script src="studio.js?v=compare-2"></script></html>

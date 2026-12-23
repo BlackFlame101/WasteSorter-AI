@@ -13,6 +13,7 @@ data/
 local/
 experiments/
 checkpoints/
-reports/
+/reports/**
+!/reports/**/
+!/reports/**/*.md
 notebooks/
-tests/

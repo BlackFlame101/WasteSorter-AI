@@ -1,4 +1,14 @@
-# WasteSort AI
+# WasteSorter AI
+
+WasteSorter AI classifies waste images into cardboard, glass, metal, paper and plastic. The Windows app supports webcam capture, model comparison and Grad-CAM explanations.
+
+## Run the demo
+
+[Download the demo ZIP](https://github.com/BlackFlame101/WasteSorter-AI/archive/refs/heads/demo.zip) with all 13 model configurations and sample images. Extract it, install Python 3.11 x64 with the Windows launcher, run `Setup.bat` once with internet access, then run `Start-WasteSorter.bat`. See [the setup guide](WasteSorter-Setup.md) for details. GitHub names the extracted directory `WasteSorter-AI-demo`.
+
+## Research and training
+
+The main branch contains the development app, training pipeline, tests, [phase documentation](docs/), [results](reports/), [report](Rapport_EMSI/) and [slides](Presentation_EMSI/). Running the development app requires locally generated experiment checkpoints and reports. Raw datasets and full training runs are excluded.
 
 Phase 0 establishes the experimental protocol and Windows environment for a five-class waste classifier.
 
@@ -32,7 +42,7 @@ The CUDA preflight must pass real CPU and GPU gradient calculations. Review the 
 
 Verify local Git privacy using `git check-ignore data/manifests/images.csv experiments/run_log.jsonl local/environment.json local/requirements-lock.txt .venv/Scripts/python.exe`. The Phase 0 snapshot stages the four configuration files, these docs, requirements, the ignore file and five Python modules. Use an annotated `protocol-v3-YYYYMMDD-HHMMSS` tag with a UTC timestamp. Review the local commit and tag with `git log -1 --format=fuller` and `git tag -n`.
 
-Phase 1 starts with acquisition and auditing after Phase 0 acceptance.
+For Phase 1 acquisition, audit, duplicate review, and manifest freezing, see the [Phase 1 workflow](docs/PHASE1.md).
 
 ## Create the local protocol commit and tag
 
