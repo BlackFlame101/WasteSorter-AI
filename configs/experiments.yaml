@@ -1,0 +1,50 @@
+models:
+  mandatory:
+    waste_cnn: random
+    mobilenet_v3_small_pretrained: imagenet
+    mobilenet_v3_large_pretrained: imagenet
+    efficientnet_b0_pretrained: imagenet
+    mobilenet_v3_small_scratch: random
+  optional:
+    shufflenet_v2_pretrained: imagenet
+preprocessing:
+  configuration_count: 6
+  loss: cross_entropy
+losses: [cross_entropy, weighted_cross_entropy, label_smoothing]
+hyperparameter_configurations_per_model: 3
+adaptation:
+  fractions: [0.10, 0.25, 0.50]
+  nested_stratified_subsets: true
+  preserve_groups_when_known: true
+  sampling_fractions: {trashnet_train: 0.50, realwaste_subset: 0.50}
+  restart_from_original_checkpoint: true
+  fixed_optimization_budget: true
+  matched_trashnet_control: true
+  pretrained_selection: mean_realwaste_validation_macro_f1_before_latency_filter
+planned_runs:
+  preprocessing: 6
+  losses: 3
+  hyperparameters: 15
+  final_training: 15
+  adaptation: 18
+  continued_training_controls: 6
+  total: 63
+statistics:
+  confidence_level: 0.95
+  bootstrap_resamples: 2000
+  paired_bootstrap: true
+  group_aware_bootstrap_when_possible: true
+  mcnemar_when_appropriate: true
+selection:
+  primary_metric: mean_realwaste_validation_macro_f1
+  require_primary_latency_target: true
+  macro_f1_margin: 0.01
+  relative_latency_margin: 0.05
+  prefer_smaller_model_within_latency_margin: true
+calibration:
+  C0: null
+  C1: trashnet_validation
+  C2: realwaste_validation
+  methods: [uncalibrated, temperature_scaling]
+  supported_correct_retention_min: 0.95
+  negative_result_unknown_rejection_below: 0.30

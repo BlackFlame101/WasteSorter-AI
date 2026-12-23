@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "threshold_aggregation": "Pooled image-micro over both supported and unknown validation domains.",
+  "threshold_rule": "Highest inclusive threshold retaining ceil(0.95 * pooled correct) examples.",
+  "calibration_selection": "Lowest RealWaste supported validation NLL; exact ties C0, C1, C2.",
+  "minimum_correct_retention": 0.95,
+  "negative_unknown_rejection_below": 0.3,
+  "deployment_manifest_sha256": "905fc1d9d13a083b73502af45cfaa96758c7793e78c510bf518cc997ebb64247",
+  "weights_sha256": "daddbbfce0ba0a8eac009610d7b696945f5e0e2f5ab97e616a1805c07730feeb",
+  "checkpoint_sha256": "cb4e357b4b39e804644be87bda5f641d57a06d8204d5f73f7b48b27b0ed7f911",
+  "model": "mobilenet_v3_large_pretrained",
+  "candidate": "mobilenet_v3_large_pretrained-adapt-0.25",
+  "seed": 42,
+  "class_order": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic"
+  ],
+  "configuration": "C2",
+  "temperature": 1.3457413229591038,
+  "threshold": 0.49878698543175803,
+  "preprocessing_settings": {
+    "image_size": 224,
+    "padding": [
+      124,
+      116,
+      104
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "batch_size": 32,
+    "workers": 0,
+    "seed": 42,
+    "geometry": {
+      "rotation": 15,
+      "flip_probability": 0.5,
+      "crop_min_side": 0.85
+    },
+    "color": {
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "saturation": 0.15
+    },
+    "erasing": {
+      "probability": 0.25,
+      "area": [
+        0.02,
+        0.1
+      ],
+      "aspect": [
+        0.5,
+        2.0
+      ]
+    },
+    "clahe": {
+      "clip_limit": 2.0,
+      "tile_grid": [
+        8,
+        8
+      ]
+    },
+    "variants": {
+      "P0": {
+        "resize": "direct"
+      },
+      "P1": {
+        "resize": "letterbox"
+      },
+      "P2": {
+        "parents": [
+          "P0",
+          "P1"
+        ],
+        "operation": "geometry"
+      },
+      "P3": {
+        "parents": [
+          "P2"
+        ],
+        "operation": "color"
+      },
+      "P4": {
+        "parents": [
+          "P3"
+        ],
+        "operation": "erasing"
+      },
+      "P5": {
+        "parents": [
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "operation": "clahe"
+      }
+    }
+  },
+  "fit_split": "realwaste/validation"
+}

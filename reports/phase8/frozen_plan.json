@@ -1,0 +1,3919 @@
+{
+  "protocol_sha256": "c481630610633b90253674e413196a3b3483dfa4047d31f0823416b8ee4d5e82",
+  "dataset_checksums": {
+    "adaptation_subsets.json": "23bbbdb7ce52effdade22d4efdfe1ecfdd88f975f54a593f77f99b78e9191c72",
+    "duplicate_groups.json": "bfff0caaebf9885e849638ab8a34c9d19e20361c0126999d8d9cf0d86049bbd6",
+    "images.csv": "d8ef96ebd7fc10dfc7b2b2c5282efae94ab78abe02108e458ed25b4bae010350",
+    "sources.json": "d36a52524ad515c58c1190e535afd2187da70e32dd777a68e9e78992cc192a4e",
+    "splits.csv": "d53d4e137614056b539483fad72aa4d0116b4bed2176c0f775394bd736348e26"
+  },
+  "benchmark": {
+    "batch_size": 1,
+    "primary": {
+      "device": "cpu",
+      "threads": 4,
+      "p95_ms_max": 100
+    },
+    "secondary": {
+      "device": "cpu",
+      "threads": 1,
+      "p95_ms_max": 50
+    },
+    "warmup_iterations": 50,
+    "measured_iterations": 300,
+    "repeats": 3
+  },
+  "benchmark_config_sha256": "2b119c4d96245495c27ebf83830213c04ce7be5329c3844c213e37ddef2ba59e",
+  "source_sha256": {
+    "src/phase8.py": "5d7c6b7ebc12081ade3081e88177a477da3789b4348bf0c999cb3476b42a822f",
+    "src/benchmarking.py": "ccf28d7084367cfed9cc8848851de94f65c9a559137254eb07f96a9e348b5995",
+    "src/benchmark_host.py": "f21b20f66787d2f9511ad4e2b75d1483c3d1434f7a048a067578351d400f7387",
+    "src/phase8_report.py": "006493e8fcba017627baf75e3b182432e6a10284867a162c053d0edc0eaf9050",
+    "src/model_factory.py": "a313fe4174ca60d8a2811ffb2abfa21cfac08d0c2895f0319a2c3528e22936bb",
+    "src/model_inspection.py": "da263cdb8b7b96ec22f0c92eeba4953e825ec9f9b0dde28406845e8a18203b68",
+    "src/preprocessing.py": "f788bc23e75734862e2f67805f49503a3fc6be275c08aa7c66ab758cf42118c2",
+    "src/manifest_dataset.py": "de0e45d0acac846dc1533a4fd09a82b0c00f8f1f8989477e388ff5e581da14b5",
+    "tests/test_phase8.py": "e04661c8b4c17752dc73ac2dd46aa3a216b238e1a92d1ff4f2aaa82f10a06ce3",
+    "docs/PHASE8.md": "f9c803b1ccbc2bab950d8915aceef41863b1eb2872b81dfc5a924513ee93cf87"
+  },
+  "preprocessing": {
+    "image_size": 224,
+    "padding": [
+      124,
+      116,
+      104
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "batch_size": 32,
+    "workers": 0,
+    "seed": 42,
+    "geometry": {
+      "rotation": 15,
+      "flip_probability": 0.5,
+      "crop_min_side": 0.85
+    },
+    "color": {
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "saturation": 0.15
+    },
+    "erasing": {
+      "probability": 0.25,
+      "area": [
+        0.02,
+        0.1
+      ],
+      "aspect": [
+        0.5,
+        2.0
+      ]
+    },
+    "clahe": {
+      "clip_limit": 2.0,
+      "tile_grid": [
+        8,
+        8
+      ]
+    },
+    "variants": {
+      "P0": {
+        "resize": "direct"
+      },
+      "P1": {
+        "resize": "letterbox"
+      },
+      "P2": {
+        "parents": [
+          "P0",
+          "P1"
+        ],
+        "operation": "geometry"
+      },
+      "P3": {
+        "parents": [
+          "P2"
+        ],
+        "operation": "color"
+      },
+      "P4": {
+        "parents": [
+          "P3"
+        ],
+        "operation": "erasing"
+      },
+      "P5": {
+        "parents": [
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "operation": "clahe"
+      }
+    }
+  },
+  "lineage": [
+    "P1",
+    "P2"
+  ],
+  "input_seed": 842027,
+  "images": {
+    "warmup": [
+      [
+        "trashnet",
+        "df3c398a3e0c0a63e5bfd5fa231c7a4cf14f40127564a7996678514958e85ea3"
+      ],
+      [
+        "trashnet",
+        "cd1be13a25df2bc03a229bc8411dda937d81d2c48892ede74969524127fdf67a"
+      ],
+      [
+        "trashnet",
+        "224de2866fe0820683c56259495816117a820ba4530526c69627c2096bfa9bc4"
+      ],
+      [
+        "realwaste",
+        "d678aa3393f940e1c5aac74e1a2e4dcc8997920bb946c80f936bb2c488414904"
+      ],
+      [
+        "realwaste",
+        "64853a5a970ed41e3f516d181185967ab4c0597adb2e028089ccfbc7444d5304"
+      ],
+      [
+        "realwaste",
+        "9c8134f85f7171fdabcab0eda3520af0ece1586fe006d4d8d4bcdfd8148b0bd0"
+      ],
+      [
+        "trashnet",
+        "674fcb1444257e6512cc1f67c80ec6d633acb7cddda715c07b1794c3bd2fe485"
+      ],
+      [
+        "realwaste",
+        "5a2465229fad65c20321f574be2f55faccceb8086c4b3068da89b45c79eaa96d"
+      ],
+      [
+        "realwaste",
+        "a7eb5e9fd1950506e034d5e22aaadc50a65fac09f40383a3395233efe25d62e0"
+      ],
+      [
+        "trashnet",
+        "8c6b642f0f7e88ed7f571f948344c2a46719e2b71dc069f8110b942cff8d9d99"
+      ],
+      [
+        "trashnet",
+        "266c5e5628e4a2c5c33a874071adaf86cac621ef90f8a1955b64b223a153dbf4"
+      ],
+      [
+        "realwaste",
+        "e7451fc84e67b61754f1de519bfb4cb404bfb8c8e3f95cfff3ec61e9fce21991"
+      ],
+      [
+        "trashnet",
+        "e776c2609b291fc10b38978db29bdc2db7c33a0679e959e89bfee354fb100a5e"
+      ],
+      [
+        "realwaste",
+        "3569f1b185e19cc7b0ba6c699e1193230612dfbfa3ebf5d4d0b036d7577df838"
+      ],
+      [
+        "realwaste",
+        "f1880accc9e40c7e46c0f8e136bdd8fb449a1b8fa45cf164151b6e646994a721"
+      ],
+      [
+        "realwaste",
+        "433d3193325c061b06bbf5f5ba36d500c69b22156022f2b57456776f4fe3ebac"
+      ],
+      [
+        "trashnet",
+        "3d383e280e61ed77711b815f690765db7e1e7467dfeaf8b77cba324649365a02"
+      ],
+      [
+        "trashnet",
+        "a3d933b792f26538b082423082f50de4c742dc5e1384b7c7506fbd5efec9abd8"
+      ],
+      [
+        "realwaste",
+        "7d819e45df37e43a3a7069f7db97da471468800f373684fbf1e37f54b223e49e"
+      ],
+      [
+        "trashnet",
+        "3ed796a51285f41dd3d4563a2a7b90bcd6b8d4daecfd84b553c89b10147746b2"
+      ],
+      [
+        "realwaste",
+        "d1cce180a3c87008619efb60e447d3ffaf024c52f269332058000c149fe5dfb5"
+      ],
+      [
+        "realwaste",
+        "716eb6cbd31f378895e5a1af1c8d3f916e24390c6be9fafc7e6446e783fe7c61"
+      ],
+      [
+        "realwaste",
+        "8fba314a079c39b328a3792b071f117ff68a18b98499685dd7f8f51059e5625e"
+      ],
+      [
+        "realwaste",
+        "24c929b4dfd61dc07d6fa844e0e3871f63d6af8bb793b35905cf32ecc36667ba"
+      ],
+      [
+        "realwaste",
+        "a0c32f6459e426bc927f76f77a83787dc1e565438686d6bfe044a7150e865f2a"
+      ],
+      [
+        "trashnet",
+        "d2f5db5d6c5fc1062029cc0c9b27ffbdc38176e49231df0cf7da901c20d5ec90"
+      ],
+      [
+        "realwaste",
+        "bd855eac6b97d49e5475a959fc0cf39b5ebdcd1b5544244d14679fb1d5d69349"
+      ],
+      [
+        "trashnet",
+        "1e88896bbf4032376a6d818490fd12724a4821a91acbd54128787dd6b442a9ee"
+      ],
+      [
+        "trashnet",
+        "c838e6a470e3941b760c5c9b30030796a5ef2ca568780060390a6db6f619d227"
+      ],
+      [
+        "trashnet",
+        "af16b6df8ef84539bcb665ba0cacf261768a514af9f6eb787abbf548259e405a"
+      ],
+      [
+        "trashnet",
+        "885ebea2d8423e69c8b5046a3d7e0d4b4a6430e99377d73fbc52e505ba3281fc"
+      ],
+      [
+        "realwaste",
+        "5c0a0ef77df90e760ad1444235f308c90a0d9b7625f5ba194fcce5e2537dca69"
+      ],
+      [
+        "realwaste",
+        "7a56c46b4622a28258d382aae358985f29c487df1012bd3bf60b95a23d5952e1"
+      ],
+      [
+        "realwaste",
+        "1ec842f60b8827efacfbd5b23d7cb76f97de4ec917ef6b9781ea63baaf505549"
+      ],
+      [
+        "realwaste",
+        "6a5942caf1e1b3411ecb8b42356643bc6349f398a9e17dc2607682903ee4abd1"
+      ],
+      [
+        "trashnet",
+        "8f5c19e7a4b6c6e7ea3ce183d5fa107e60866b549eb29844bb995ae21cd78f31"
+      ],
+      [
+        "trashnet",
+        "bf852c18cd00c34caad9aac4dd6ac9248fecfd7228a57e6b028f31539672cfb2"
+      ],
+      [
+        "trashnet",
+        "01a4437e4906a75cbedae5911e48893048cba717d5b69c8e5b841452cc86ce6b"
+      ],
+      [
+        "realwaste",
+        "6394042bf11e8b6f42b1935fdb0568561a3366b7890d0f03a375ae02b3659be0"
+      ],
+      [
+        "trashnet",
+        "12d3d46c1410143d1a2b0f560cde84bfde76e7d3046ba0e6068ebc38a927a2d4"
+      ],
+      [
+        "trashnet",
+        "56083e0a9894aec8bd9df23710ad75083b7c348754cdfe1b13d4bb3f968ff77c"
+      ],
+      [
+        "trashnet",
+        "64b2d4c1e173c0dd19df39ced1372ece83e93d37b1daa5fef517638d873143c1"
+      ],
+      [
+        "realwaste",
+        "ee0b3eab395708ef0b0b8e4a23e0383a0a24ad9a45a0669e4e13dccf0ab36acb"
+      ],
+      [
+        "trashnet",
+        "4c8e827bfca0ba5d1178ec216a57f24a99ea6634cb212c2bcbe073cc958d775c"
+      ],
+      [
+        "realwaste",
+        "9b775ab9a9597798aa85bcc32801c77767a113dd6b9a47d60ea3e87298bb03c4"
+      ],
+      [
+        "trashnet",
+        "44f4bc74bc19f85386701698098d984295b13918a2274c068a1ab0937fed6a1d"
+      ],
+      [
+        "trashnet",
+        "284f109b1b20ec22d4cedae83bf4a3a20d266e50a863afbefa284c9bb921c555"
+      ],
+      [
+        "trashnet",
+        "6467e379a1dca5dbd58a888bd63b3a5d3f0643e465af0540183e4b63420e9ebd"
+      ],
+      [
+        "realwaste",
+        "7d81ba999cac9ed4f7f0ecdf9f43e560ae8042abfdb2c03e9d20fde6926c2193"
+      ],
+      [
+        "realwaste",
+        "dd17d5025b659c31bac64dcbe0c8e39f3bad16987896d4733ae0351add8c30e5"
+      ]
+    ],
+    "measured": [
+      [
+        "realwaste",
+        "55294f33b8ca8258213885e0d7f4ef5be43abcd0e3f0cad1b2c735a4e3405740"
+      ],
+      [
+        "realwaste",
+        "d8be72eb56635210cbd765ba3dae99339bcb8a6ed3e52a82cd4e25fe757e0116"
+      ],
+      [
+        "trashnet",
+        "ce862ffc12fdbf791e9daf8ca91093bc069cf380190a2bb7e48dec0e97c5e20a"
+      ],
+      [
+        "realwaste",
+        "1788f6b006f09265c24ef33aef78112418fd066c2e3a80987cd2bfed88da2b1f"
+      ],
+      [
+        "realwaste",
+        "718436d327ffeec35e9857a17986290e18459b66dffee5084ec8f564b76aede5"
+      ],
+      [
+        "realwaste",
+        "c08f0dfdce15fac6ecbb09ecf90ebd2ba0b1030e8ad1f1b5e0c78aa934ed746f"
+      ],
+      [
+        "realwaste",
+        "a208615f1a1dae8b15445dabea3f3b9d80210c248348d0c54b9d053f3ce3dbca"
+      ],
+      [
+        "trashnet",
+        "1dd0121fe4de615014c2bc6b594a3b4c3ddef65d68b994c3f61d728a763215d6"
+      ],
+      [
+        "trashnet",
+        "1d3e43fcf95429acbcb426e9dc1238c4b73d7d2c1b9d31be8d3f8faacee24439"
+      ],
+      [
+        "trashnet",
+        "0943bd04a68e7f859ba69c6ff53d449372d3449266cf6b3067a64c0ce8e6f731"
+      ],
+      [
+        "realwaste",
+        "f9d6ae2277c1772be0bd5a4ff851d6c9e1626b13ae58ff3d02374901f7f31edb"
+      ],
+      [
+        "trashnet",
+        "a48fab5f5ebf1604e45211f0c3179e8a8a75d8ce33fcf950b2049b3a3fc88edd"
+      ],
+      [
+        "trashnet",
+        "2deb07074da22000c596e9d6f55fa51992c404bd68268f93a0be60fb1604e4ac"
+      ],
+      [
+        "realwaste",
+        "a3728eccce0d3cb4c6adbe5da46844e67b021dfec2ebfa02ac85b77f251a8fb8"
+      ],
+      [
+        "trashnet",
+        "e0966048246a3b75e83c015a88204a755507ef07a2c5290c0bf312caad941f30"
+      ],
+      [
+        "realwaste",
+        "19ccd1f3d9c9523ee424132b830d83a94eeb9e1f041daddec12bcc76924548de"
+      ],
+      [
+        "realwaste",
+        "5d452da8f1773ff18cac5e3b46197f6d302c035a30623343fc328cd907167337"
+      ],
+      [
+        "trashnet",
+        "ec1083e6340d8e9f60619086f0d896f939580504f2c6a238392feb4665b589cc"
+      ],
+      [
+        "trashnet",
+        "f87b22b8eb834b70e683dd298b8eaecf44b03a6852a52ba46eb3d98064e71396"
+      ],
+      [
+        "realwaste",
+        "91be1774b75e768c77cdbb1f59061a01cbf5e7a6d0a27860134ec144c7c610f7"
+      ],
+      [
+        "realwaste",
+        "953caee365d8cf7d6841d39971c6d8633079334fbc038cc1632f0c16472bf3f6"
+      ],
+      [
+        "trashnet",
+        "0e5f6dabbe4110910357fe1db3801617279cf22b264f476dccadd7cb75d41183"
+      ],
+      [
+        "realwaste",
+        "c5a702600a79a722df1b5f13cf3d22dd294aab5af5cec9c543febc67356409d6"
+      ],
+      [
+        "trashnet",
+        "15cce18570898faf5c4f32dbbe213dad0be641562611d05fa7cb116de6af0e7b"
+      ],
+      [
+        "realwaste",
+        "b6db134f82503e9c0361a9f1cad86d192cbcf0b36c44238c256bd2c027a0fd10"
+      ],
+      [
+        "trashnet",
+        "090d6d638407358589a6608f0afc542daa89679a6049c2cfefb57514614016bc"
+      ],
+      [
+        "realwaste",
+        "b5fe9bac2d99741c4ab6f9947adc6f432b16cacf0afce7e3cfa2baebdb41b508"
+      ],
+      [
+        "trashnet",
+        "9fe166bad2dee58505005a575ab586225bcea691927c91d54962d6259ec684df"
+      ],
+      [
+        "realwaste",
+        "ba56b4836594d75ae805909f46e70ea3683ba34daa730f60ef9cd5036173ddab"
+      ],
+      [
+        "trashnet",
+        "847c3def343e8cf42909f8664885ccdfae133103e7ee690ba36a4abe5934e3e4"
+      ],
+      [
+        "realwaste",
+        "f6f6e32c025c7f92937cd3a78cab0f6ffa017969f2d956b07901a3d2f33bfc1a"
+      ],
+      [
+        "realwaste",
+        "f3ad0d73056e1f384d702d0923591c27a5182915048277ae8ab13e0532347530"
+      ],
+      [
+        "trashnet",
+        "17bc2321b3700782d374bab00f346f4facaf49d918324d08b7217f8ad242feb0"
+      ],
+      [
+        "realwaste",
+        "5f5da1b85bfa5055af07fadc488c378b56f3f4155fc81d4750b29553d7c6c4bd"
+      ],
+      [
+        "realwaste",
+        "0be201bbe383a5b529117ee40f7ed4e68026dfa538fa6077605af7e34a509349"
+      ],
+      [
+        "realwaste",
+        "d6554ced4e0d9863838a5bdb81bc31a0c0fbb9e57969be209d3863066597cd6a"
+      ],
+      [
+        "realwaste",
+        "9d974007d28b1322632301b20f49568eb0edcef3cfc13ac97eb4abd199fa4107"
+      ],
+      [
+        "realwaste",
+        "39cc619e55a35ccd33a3c45c3649a797a9e7b9829b0163db0341541c5964d4e0"
+      ],
+      [
+        "trashnet",
+        "6bed667bbdfe5e221bace6d21f6e239ced1c64e8b065cb3046af4b2e2f5a0c2c"
+      ],
+      [
+        "realwaste",
+        "6c0e34fb5eaa06fafb854195787006657c22aac05e429ddc16bcd4c413f9cb10"
+      ],
+      [
+        "trashnet",
+        "80ca7f5936e956e8001f0518da3a92688f264704f5a5718e2a930bc34174266d"
+      ],
+      [
+        "trashnet",
+        "8aefbc41627e4fa0107e7f6bc55b9e9cc5041f8531bfbb2e341b4d8f1a39aedf"
+      ],
+      [
+        "realwaste",
+        "723d700b8c6081478cdf22410d3163e2876759e5672b3f98e412fa74c3d6c6e7"
+      ],
+      [
+        "trashnet",
+        "b824da2c71e68ec0e7a8b850680154ca7e2040d9a0ef079430019e3f281be1f9"
+      ],
+      [
+        "trashnet",
+        "9c645d17fd68dd68d4a2111b3d954c1fc08b513a6455037ffd1b2521832325aa"
+      ],
+      [
+        "realwaste",
+        "e5373d5f2d38c50fd17441e394ca97bae339cabe0895ab05db1adb2f332eff0e"
+      ],
+      [
+        "trashnet",
+        "6be27ebb496b2edec793b9dca8adf45a4cc4a40a4c49ca230097917e8b65c10f"
+      ],
+      [
+        "realwaste",
+        "e18f6f4331b8e016d5d0b35907e55ffcf841fe82f1b0435b3dcb137d8e3a2d72"
+      ],
+      [
+        "trashnet",
+        "9d0715aa5edf50211eb5e0bc99be602f0bc5df1212b105dc76fc54a6b89a6a8e"
+      ],
+      [
+        "trashnet",
+        "c61de7e25b568bdd49cf04d8fdcef14cf362b0a46aed6d92611dfe5e0486e0b5"
+      ],
+      [
+        "realwaste",
+        "4c1a0bfc01d70bb365661564af2dc6467287305da216f65e2f24b51a90098304"
+      ],
+      [
+        "trashnet",
+        "a44ddc38ae0b2f97ae2890e9a5eca206d2ce226c76c582c8cf9399917bb5cc40"
+      ],
+      [
+        "realwaste",
+        "fadc14290870be46043f6958c5e775ef45e061b605a28504b1a34575071abf86"
+      ],
+      [
+        "realwaste",
+        "d92317923ed724396e90f957148219ac95c31d6dcb2eeb866c1993097891a1aa"
+      ],
+      [
+        "realwaste",
+        "d090e3a9328f62df24b449757cb679ed8d36d365d5e3b328527fb21f04a6984b"
+      ],
+      [
+        "realwaste",
+        "0df32e7ee6641b03f0b4f98714705447cef212a808b708d3617b8163ae1167cd"
+      ],
+      [
+        "realwaste",
+        "bc42230141da8f0964117eb9e495d6dd9fc52fce99c78134bf8c885daf05bc4f"
+      ],
+      [
+        "realwaste",
+        "6b47a3f8fa4fa5d18ba44481a4b9734b2a9e2922845258401431bff46c282c8e"
+      ],
+      [
+        "trashnet",
+        "e564c81c76791ea675551cc2065e9e650302e135673a32fc9c66d7170fed2cfd"
+      ],
+      [
+        "realwaste",
+        "537460ae61c7d220a152f72a1ca38a386c9400c745da4ebf6f25491dfad9d66c"
+      ],
+      [
+        "realwaste",
+        "5d153b3a45ee4bcc44b26036a999c67c4c87d108225a287f915bf4b6cf1f2345"
+      ],
+      [
+        "trashnet",
+        "b8475950c0c3d4a938a6717866b068519d6aca4f8e714d671e0277a3654a0d29"
+      ],
+      [
+        "realwaste",
+        "98e0c44b0677ce0d9bf002eee6d1d6affa5ebfe3bf747ea1230c35b9c89df99b"
+      ],
+      [
+        "realwaste",
+        "3fdf8b856fa16e3c5d80d52903bb973d03fa0648b2a8e651dcb655ab0a232c53"
+      ],
+      [
+        "realwaste",
+        "d3ceff6a0b4ff89d5c33675ef1e75e3fa59e350c9e9a3cd8bdf2f17846cf294b"
+      ],
+      [
+        "trashnet",
+        "bbce669c645d0c257985f11a78e6784132b613158599431b8b7a98f524ac6de0"
+      ],
+      [
+        "realwaste",
+        "2668dd9d0ad0a72b0b2cf53df37de2d78d8e3e8c7e7ba90be4fbd624280f49b4"
+      ],
+      [
+        "trashnet",
+        "17591ba0255a9defc92c5fa8e14447afda3f7252553a56019e9e096761bef06a"
+      ],
+      [
+        "trashnet",
+        "74c2591b404cc51ad486c7981c7c9852da8063e956d618702c27d3f2aa580196"
+      ],
+      [
+        "realwaste",
+        "bf80c7c4e5b4282b8ed2db3a096bac8f588ea352254cee74c7f1980512764ef4"
+      ],
+      [
+        "trashnet",
+        "cc06c65bb18a655a9051ce6a54dfc74b6871a08dcf5c8cb7c92f32738cf2a17f"
+      ],
+      [
+        "realwaste",
+        "c4a5c8f1965fdfe336d935ccee4da7ee219f224037893ae4ee228b71952c994e"
+      ],
+      [
+        "realwaste",
+        "0e8b9622917e334ef36234554c411cd411eb5c867bef0d87df4ff6df95b605ed"
+      ],
+      [
+        "trashnet",
+        "f53ea932cf9d22ec8ba315cb8198bd823ea5b9934665517ab909d5f7f0126eb8"
+      ],
+      [
+        "realwaste",
+        "b770a1b4104512d55658ab87ef99b4f3f1d1d735f724e2e006b0e0197f2c3aff"
+      ],
+      [
+        "realwaste",
+        "d7af2da3032fb92a73a088589e74d5d936dbc4a9509d8c0bdc43a4105c6c172a"
+      ],
+      [
+        "trashnet",
+        "153bd6b71be803c9109b734cb75e50aa5fc5a34a0762d91704d80e05c2302b82"
+      ],
+      [
+        "trashnet",
+        "e6584178f9538f406a6f1a7e6a4d2e36f46b06fa3f5ec40e4b5566388d24d16a"
+      ],
+      [
+        "trashnet",
+        "9aa12ea6871c2d15934795fda363433960f9d5d7e5a43ac8ac6da5369d5d7665"
+      ],
+      [
+        "realwaste",
+        "67a4aca21b05d291b14e0221889b4647d4586b89a06129cfb2340e2f1438849a"
+      ],
+      [
+        "realwaste",
+        "f7fa0e562c4a4503b24bfbc94439be7b2352d39d22dea351981ed12a650cc6c2"
+      ],
+      [
+        "trashnet",
+        "d6d32074e2a00adbac6b1119f72bff8a13efbfe57d0b5fc48d3f7720a76456a6"
+      ],
+      [
+        "realwaste",
+        "3e1da0bf43895c6f738b4fd31628e1def3ab647872fef9d30176e0f504b086e0"
+      ],
+      [
+        "trashnet",
+        "9b7650513613efd3da2b3230dc011ff3d1c61bc3bdf6b0b79f211dade636a81b"
+      ],
+      [
+        "trashnet",
+        "774a154fbc91bbd79a0bce5f76565b8ec3ff030840d84deba7e6eb2115fc46c1"
+      ],
+      [
+        "trashnet",
+        "ff275177ba10fd856a070f634cdd5f7ac0f7900a2836c3778f0cfa20ca87716a"
+      ],
+      [
+        "trashnet",
+        "1a69ed6ab403d2cb22cbc1be6af123aeb0da360fd08fbefd1e3475326cc8b259"
+      ],
+      [
+        "trashnet",
+        "17b04cef1759faee2a033e5f127b67392f894bff9572fc7e9357513a81bd6c67"
+      ],
+      [
+        "realwaste",
+        "052777710be8c0f5d01e4a109059051ab56ead1a8ada2051ada8a84e2c9671ca"
+      ],
+      [
+        "realwaste",
+        "b8dd8450fefb4fc49c966d91e606fae3b42fc446e854bc5a17ab032338186dd3"
+      ],
+      [
+        "realwaste",
+        "ec3efd3a813b3681dedc6ba05ec95115e9b09d4a3e8292b5405de4e86974c3f6"
+      ],
+      [
+        "trashnet",
+        "3b9af1950c1224c735b691b6053de09be1478aec03da1407b2a0c07ef33294f8"
+      ],
+      [
+        "trashnet",
+        "0422dce4c683dfd04178e7ea5123be9790d65d91f2284218adda20daf0580afe"
+      ],
+      [
+        "trashnet",
+        "d6a5aa83a1aff377526be89639a505a7df34ad89525aaf5643b2d9cf9a77063e"
+      ],
+      [
+        "trashnet",
+        "b950a12d8cf70a0e5d28d499e5d92853fe8d9c2dce0af45b4b1e3ef36227bf63"
+      ],
+      [
+        "realwaste",
+        "b61048bce51e7eebc3bcf418fbafc166462ec5a082889b4eb3059829d1a9b9da"
+      ],
+      [
+        "trashnet",
+        "83f8c989c0d920ad04b6af6c5522f83a59f2d73a5bbe566770ea3b3ff6f1f866"
+      ],
+      [
+        "realwaste",
+        "f8965270fadbf43a000e328270976398548856e31b10191c86442a2b33c0756d"
+      ],
+      [
+        "trashnet",
+        "08fa48cfa821683d62f6906cc0d3f66c49791b1737de9622b2141d77fc8c4283"
+      ],
+      [
+        "trashnet",
+        "ee59c282938f7d25050f9a0bd0a4bcc6772dd064f0a5148282f7d3f9b459831f"
+      ],
+      [
+        "trashnet",
+        "690b418683839a04c4e8de77b520161df3c3c658c29b9f41af8e284f378d4dc5"
+      ],
+      [
+        "realwaste",
+        "bb0f29bd1ab1d51072a0ecd2689f454512e323a5cfa0092513a5cd569322f0e7"
+      ],
+      [
+        "realwaste",
+        "909b5f7b6563cc5fa16b8420f225dc77c817cb62848823619255898496474937"
+      ],
+      [
+        "trashnet",
+        "2f6d02fad1c1dc2d5c3a814f229af4aa439def6afd7eae2c93762abeb989c148"
+      ],
+      [
+        "realwaste",
+        "3a7a4caa8bb68fba47401e32dc4666962756f84b028268978f1d23773f9fde52"
+      ],
+      [
+        "realwaste",
+        "c1f106426cb5165a74d73c44c003522a04d66af65331cc3c42fa43115fa34bfa"
+      ],
+      [
+        "trashnet",
+        "db7682cbebb4ea50d95314b6cc95f10b00d367546fb69bdae2ba3ba266beecf1"
+      ],
+      [
+        "realwaste",
+        "1dd8f8b8911fcaacb937b8b0e0cef584d9363e2905c62f968e863b0b8308499b"
+      ],
+      [
+        "trashnet",
+        "cf2b8765d6a2b020995f81d95f18b477cac3c97aecec8c8f1434f9411d3baea1"
+      ],
+      [
+        "trashnet",
+        "590c99a6ed855f92f5ee6d60084f218b8716bf21b222e72e89267cf5f6d01aab"
+      ],
+      [
+        "trashnet",
+        "d2692855f7d66fbc938107f46c72eadb3fcffb2c77ca38dc21cc4c298cfd806d"
+      ],
+      [
+        "realwaste",
+        "dfb0ce9fa64559f8c5689ae4cba58bcc261ffd67437526f18c8927dd7c89d5a8"
+      ],
+      [
+        "realwaste",
+        "81f8a6af8172c08fe20663c5cd30538246ecfa0c829da629a62fd3b00a66e2d5"
+      ],
+      [
+        "trashnet",
+        "3824bf060b919983ae000322c8c56bcb14ab03dd9bcd934ecee0f9ce81a766d2"
+      ],
+      [
+        "realwaste",
+        "1a1ceef8ae0e3ff54065ecc334287ec85ba45cc90b7a5193785a3a0607c72a47"
+      ],
+      [
+        "realwaste",
+        "b8372efecc5096a97be9914524b7895128735b5292d48417f63679159dab0fd8"
+      ],
+      [
+        "realwaste",
+        "e56f9402c793e9c573c0aadb029329e5639048edb87238fcc2dc839a071ca619"
+      ],
+      [
+        "realwaste",
+        "15968dc3915530dd20507c2dee5bc5fda46433a76687e287db7f365974de2951"
+      ],
+      [
+        "realwaste",
+        "59f98962c2aad3bff3eb7aae45522a466570b9b3f1ccde8e326511abbb3c20e9"
+      ],
+      [
+        "trashnet",
+        "0e8735f074083c56df2bdd0417251ff35e940f60e9743da4b8f166a3301ad4b3"
+      ],
+      [
+        "trashnet",
+        "1f4a6001e8c54ee86cad6033db5cfb4603cf2991b17f21278cd81a7f921bb915"
+      ],
+      [
+        "realwaste",
+        "01c3d4cf510778d1be839721de35b32ad3e364bb6353d34099924007b53c1466"
+      ],
+      [
+        "trashnet",
+        "f2108e820f6e50f931168e336fad22d5318564838278b091543ab246bebc5c60"
+      ],
+      [
+        "trashnet",
+        "ff661ab527a7d0b127b5f864549596aab7f41c9207e1e14d6bcdb388f7c25426"
+      ],
+      [
+        "trashnet",
+        "e025440d4c93ffeaccfbe3def6c9c05d66619b44bb1211a3816944eb1e061061"
+      ],
+      [
+        "trashnet",
+        "45053eb747577a1abd943922a558b6c375d66ddfaf31ec4a45f9fc39e56d8e73"
+      ],
+      [
+        "realwaste",
+        "88d76814e90eebfd23cf566722728f9b7ac5dadbdafd8d4d589bc081962a5a09"
+      ],
+      [
+        "trashnet",
+        "3b7de72da18ae77912043d0956f7054c81bd5b6ac2ea04bc080667e7ecc413c0"
+      ],
+      [
+        "realwaste",
+        "8d33e3cdbc3a49993e58b20b84b1150aac846f600960fb15e6ad6fa8aaadf599"
+      ],
+      [
+        "trashnet",
+        "8593daff87ce25555e87543677685225406f3f20e9ed73376993f6480aa1b5d8"
+      ],
+      [
+        "realwaste",
+        "f45e7793877bbbe2dc696599748eace47da27f904f78d8956f0bc1559ffa7cd1"
+      ],
+      [
+        "trashnet",
+        "be0e28a9aa31c6657d2de393ee9ad0ae4642bd8fa68987b70b89819b0d88017a"
+      ],
+      [
+        "trashnet",
+        "0a2c107dbdf3b9b8ce156d8b4e1d27530e41226982d73e84b05da4744a6f4692"
+      ],
+      [
+        "realwaste",
+        "b378927420fe4ce84d5697a0762f63c336304b3e99dac1433187cde2a0bfab4f"
+      ],
+      [
+        "realwaste",
+        "47ec926f570d903466d6d9451bde988265d274fbdd0a37beea63471929ebe6a5"
+      ],
+      [
+        "trashnet",
+        "fc4bf41d5abb0b96c9643cfe5d20dfa3bc3af3db6faed80e62b62c64cfcfea0e"
+      ],
+      [
+        "trashnet",
+        "cbfc7b59e2a9cbf89c145a5b3a974144853d7c28bb92564966c026d4cf7b9aee"
+      ],
+      [
+        "trashnet",
+        "40bc6daceeaf0380bdec1fd7c91c69c1d234e00dd06a12c456d15a16aec0e95e"
+      ],
+      [
+        "trashnet",
+        "7366cce8d73b9a83a6e02c74ce8a949403808dfb1a73f522d1ce0a606d42b291"
+      ],
+      [
+        "realwaste",
+        "36543aadb8968944c17b9236b737821db959f702158eb78feba07c690e16f44a"
+      ],
+      [
+        "realwaste",
+        "ff368fed935bc31d9ca2bada49ab312d66b5e40301db34eaab3e19c332859eee"
+      ],
+      [
+        "trashnet",
+        "c28d7b38eda6b8d926800a1c38fa0527c216a24e986226a32e03008dc023d3db"
+      ],
+      [
+        "trashnet",
+        "4d177e0f930b018c15c0612eb32fc2048e857513b7db833e6be771af8416d6ac"
+      ],
+      [
+        "realwaste",
+        "b90d6c68c7f94a987bd5d40ddcc2a9088e4c0ab6872238f75e737e2692ca61af"
+      ],
+      [
+        "realwaste",
+        "c47c322a65755a0e22b14c3515fe82e537f375c59b4bcd96833ea8b29e5ef807"
+      ],
+      [
+        "trashnet",
+        "f20e9acfb0e965ecaf3049e6c4b4efc6cbe6db69d056041fb05d24250c431a3f"
+      ],
+      [
+        "realwaste",
+        "65c6b606f9e608c8c14a2c6df6502ed116c1602e9d54916030b1422a57c3aeaf"
+      ],
+      [
+        "trashnet",
+        "7d4bb1980876050b953ef6d1d10723aee7cede1db442736a4e8f68778734d22f"
+      ],
+      [
+        "realwaste",
+        "4f9ad02aedca14f0157555ad4112a674dc7495211de0f256066006ef8c0f31c7"
+      ],
+      [
+        "realwaste",
+        "aee7ab4c4ff31dd11179d6593d1bcd2d2e3815989772cbfed5fab8e6d3be1f67"
+      ],
+      [
+        "realwaste",
+        "f08f0719c503b623d45ac2c42e435d354cdcad72999375e316b291ed44154ee1"
+      ],
+      [
+        "trashnet",
+        "750583bb1ab83a3192ccbbb532c23a19881237d6a48f73594289d6136c746ca3"
+      ],
+      [
+        "realwaste",
+        "ec81dfacd05c5ced99525563273b33b73cbf212f77366aa7accf6d9a37a26c5d"
+      ],
+      [
+        "realwaste",
+        "0120e87c9178bec883442e1e4e6e13e408ecc1ee1af35e37c9e9cda469f3023b"
+      ],
+      [
+        "realwaste",
+        "45dbc22894f138c227ef5cea96f70404f2f4c159546bc8afe2987dc0d7e1b80a"
+      ],
+      [
+        "trashnet",
+        "997f4c5f26f39210b3e06f86994d487b475cacffbf5dbde087da52bbf7391b8b"
+      ],
+      [
+        "trashnet",
+        "b51764e0fb68409d70a5a02156b621bf9635317fab7b8c8e913eaa0210abfc03"
+      ],
+      [
+        "realwaste",
+        "a8bdbd14b3d4cd11e0833c57eb57b6968a55c9861ae43784e23fa4e6b148d1d4"
+      ],
+      [
+        "realwaste",
+        "4a071ce55cb1dfbabdc29f3d70da8bb2b5b4d31e05219f5a4bcb3fc37355c1dc"
+      ],
+      [
+        "realwaste",
+        "c7d3e77b0f63d1412387ed4b9e955e327b70b12853251115cf68d13e942f6c50"
+      ],
+      [
+        "realwaste",
+        "9ad79d5670afba4e6c0da05527d6e5d1448aa7a4d61cc4bf16d5f8eea17133ab"
+      ],
+      [
+        "trashnet",
+        "057df16b3187ad2b10b17941eea1fd9187ec8dfb0e342c735a57940818785049"
+      ],
+      [
+        "trashnet",
+        "8d6815d793562c87178735d1baf31e5f527f847fbedc5865fa99a68440762fa2"
+      ],
+      [
+        "realwaste",
+        "d049926fc4516cc24ca50e4a52432ec1d3cc01eeaa61b244dd4694cf08445764"
+      ],
+      [
+        "realwaste",
+        "3d634deaf00bb80b76f72aaeeaead772d4aa57e9b5c058c35df57029d457f1e2"
+      ],
+      [
+        "realwaste",
+        "f37281951cab494f8d6f786ec5b6c449168532cf6f968826da191c9632d32beb"
+      ],
+      [
+        "realwaste",
+        "d3dbc9eaedbdef09e05fb0927ba2cf0448df751a1b9db5408a2aa7db6726b614"
+      ],
+      [
+        "trashnet",
+        "35cdf2a87217fa20b8d37be243447141b8421ba03c43c50a0acdb13306b4e0a1"
+      ],
+      [
+        "trashnet",
+        "62ff0b17a61b8eac37b4ab71fafc8267daa29523f9bf8c9a64e6ac5b8afee6ea"
+      ],
+      [
+        "realwaste",
+        "abe332236f8ae7a0733a7d85de0e369707743a3803d6b811f8fbe5f283f571a9"
+      ],
+      [
+        "trashnet",
+        "91271ce0f1e2772b480296b79b075899634e61d1f265ec8d3b74c64fc5046598"
+      ],
+      [
+        "trashnet",
+        "a902d160f8fe07fdc9f45d760a6ead918fc37bb49dce23a1021708ba9dc8b430"
+      ],
+      [
+        "trashnet",
+        "0bf3113f29d28312df55120887fe448f006bb2b342e4c32691f0f30be8de0102"
+      ],
+      [
+        "trashnet",
+        "dc0a1a72f0cee41e941bec83173f96758e906a16b57659a10807dc720d702202"
+      ],
+      [
+        "realwaste",
+        "f35967dffd91e3f2d40fc35559c2685aafc6807f22ae17a9c9d873eb9266862d"
+      ],
+      [
+        "trashnet",
+        "34b62192206866ce612be339051c5d24010fc99eff0f947092c9e0e21290870a"
+      ],
+      [
+        "trashnet",
+        "43847cb5751f86e513e2b69104372b767f1bb9a6804bc947244f9894a4f697ab"
+      ],
+      [
+        "realwaste",
+        "7ad55761dcef381c2e62f8891d34192171cdf38e5d1fffbfe7b260279a0fe83f"
+      ],
+      [
+        "trashnet",
+        "939c3d054f7e991020aaba66a46cdaad1a35449ef7b44c5b40dc2682c5219fd6"
+      ],
+      [
+        "realwaste",
+        "50d8c14bd9671fbc462210e7b65c48db9dbffdc5fc3e3f477a4309a0677b5757"
+      ],
+      [
+        "trashnet",
+        "dec8ef132ad8af16c28dd88ce64261c281661546bed2f0c40f20341e6a283a0f"
+      ],
+      [
+        "trashnet",
+        "f105f9426d6ce616fc9f12d57827d88d6c3dbddf2fee268b0039020c528df635"
+      ],
+      [
+        "trashnet",
+        "35326c051ebdda3debf2850befa2efdf96c298ca5ff9f50456e6571eff7a4cc2"
+      ],
+      [
+        "trashnet",
+        "dbf00c8ee59cea1fe0b2a917ec9c42cd8dab8172675cb32c5171664bd64085f0"
+      ],
+      [
+        "trashnet",
+        "c45d56ab2feeda51e90292c65cbcaa0aa69e49f51a45123fd7abae71f49c4b47"
+      ],
+      [
+        "trashnet",
+        "b293096aa4d317f1f4ad357125c4268d90511ab7f96a1a764ebd761321965f58"
+      ],
+      [
+        "trashnet",
+        "f255483309d67f998130504e351040474377c38dbe20268bb2675c64e195a6af"
+      ],
+      [
+        "trashnet",
+        "e90e14f8671fe8a6427881acf48cd937605d4e419e96bf958e5cb3cfa8f80bc0"
+      ],
+      [
+        "realwaste",
+        "4a4501afe5584056b0d6753eb8b2657c06e0e7c77691d835f88057a301bbb8ed"
+      ],
+      [
+        "realwaste",
+        "668df80329ec90d1b331da4d36dcf52328f0c4d8ab2bfd2d046f9e53ca86af2e"
+      ],
+      [
+        "trashnet",
+        "2bcdcf1b9276108c264c42d87af905d366b2f9fb4369c6ded2b663a29d8d8df6"
+      ],
+      [
+        "trashnet",
+        "19e948d906145b02d9d6c576ad23e7968a5de0ab24858298c949c0675f3faad6"
+      ],
+      [
+        "realwaste",
+        "1616fd0a7623e3944b25fb51a5123b86a753259e6d583433467b9a45590275e0"
+      ],
+      [
+        "realwaste",
+        "226e77cc4cba66df5db290c573284fd646ae2ad752d14c25f1b5c355e10d23a4"
+      ],
+      [
+        "trashnet",
+        "dad4f82625d76b31b02b13cf870e5cda39125caf46b974df2c1b63372856531c"
+      ],
+      [
+        "realwaste",
+        "8bd7497efe9ffecde1487895331bccae56e3a39d4219cc478afc1a41726cc40e"
+      ],
+      [
+        "trashnet",
+        "647ae16b78fcd892e84de3e410b52ef0e0b995b5171f10952743d4c701e0cc6d"
+      ],
+      [
+        "realwaste",
+        "f2624e472da753959ac55a1ab861fc76e1d4270e2cbe129f2e67980efa5764e7"
+      ],
+      [
+        "trashnet",
+        "ba702f66c23ef6f287c26b5f9fa9438a2cd02c7bd0f3bcbd8da356eb2ccf0bea"
+      ],
+      [
+        "trashnet",
+        "0f9523240b3d99637003400bc9282c8c1f179efefa328d65f4f85d29a625f70a"
+      ],
+      [
+        "trashnet",
+        "7d792c0a353cdf2173a2fe5c966b0f225365ffdbfaf5d537c73572ab747611b9"
+      ],
+      [
+        "realwaste",
+        "a4da20174f4d9ff5b9c823f2f2fe06e3ce08489bbf5b93b8f9fb44549119ddb4"
+      ],
+      [
+        "realwaste",
+        "540a62fd376cbc1aa8b30c33d798d5a610b9ca66657044c94e15ffc02cead340"
+      ],
+      [
+        "realwaste",
+        "b32b711c8c30a508d017b3b7fc374264f89969853be0617801ba4d8b963310f7"
+      ],
+      [
+        "trashnet",
+        "9c5c81d723e6f7ea2571cff1321585b58b61bfa407802f265f8731ea4b0b374b"
+      ],
+      [
+        "trashnet",
+        "8d0102d045f2cbceaf2e7f034592b7c73701b8f20824c6503a7b62ac54dc72cc"
+      ],
+      [
+        "realwaste",
+        "0bf26d95002175956d299f8e21f3b7782595ef815bc96be14f17debe975c2ca0"
+      ],
+      [
+        "realwaste",
+        "b1526609b0ea80ad740494e54f8c951167e67e4c05bcc1ccc7bfdf76107d1326"
+      ],
+      [
+        "trashnet",
+        "bf9de84cc320eef6e44e04a12e260847400716d29e72f408d67f2b0a38495055"
+      ],
+      [
+        "realwaste",
+        "b53b6a784c7ae7bee81127c7fdc392f8600803f0d3a1add3564bfb7bb3640e0e"
+      ],
+      [
+        "realwaste",
+        "a01886d17147043fb4d63ed2d50ea92b541fe9abb91577525685932c1e0b3286"
+      ],
+      [
+        "trashnet",
+        "09278369a83df4df095d238328360d7c47db6741af5633c7fb7780253ffbcaf7"
+      ],
+      [
+        "trashnet",
+        "8db8cf78be3cf5648691ec1d2459c15fecbee2d98066479d7dc2faa5f4e92b85"
+      ],
+      [
+        "trashnet",
+        "b25f86b7a7b6c632e1c43dcbec9db2db7297e497f4b02baa5c5c7c93389146a3"
+      ],
+      [
+        "realwaste",
+        "3e4165d83c74aa76f4fd675d05866120c7b14e2ca8fa53590a79b53cc4c5c5a6"
+      ],
+      [
+        "realwaste",
+        "a1c6ec9dabc94aab9594d786a12931aec8260ab304e9e500311f5246b1483869"
+      ],
+      [
+        "realwaste",
+        "9f1b4440c4f02367c69bd028cd2b09a2ae2924f3832d0da0e1041ab111b121cf"
+      ],
+      [
+        "realwaste",
+        "04beb07e71fedbc51fed6465902aa6feae7585f970616ba4b90e248477836fbd"
+      ],
+      [
+        "realwaste",
+        "e8f852b097367e94da72bf882ebcd2794686b75904d4344b913d52aead3d0e32"
+      ],
+      [
+        "trashnet",
+        "12557035cd7db42d1f0c7123e10ab3c69cf527c6b35596278d22a14826527b47"
+      ],
+      [
+        "trashnet",
+        "7f64a9f1cf28f5214810d8909e70b0def50429cd8a997e6e6977f0c4a3bcbf29"
+      ],
+      [
+        "realwaste",
+        "b7f725fdafeddbad3b8d58225f4c5b4b536ca02cc41e0cbe6c90d228e591a1a3"
+      ],
+      [
+        "trashnet",
+        "8f1861e91d58ff7d8a1885481ed7a23d51e9da0c1ec29d4853737ee099b8acc6"
+      ],
+      [
+        "trashnet",
+        "604ad31968dc59d6ede49d238db96a772df696cd1926b4c84e9b7fc8f068bb6d"
+      ],
+      [
+        "realwaste",
+        "40190676eca2deaf07013283a4470ff1e42a96e096b26e92249f18f7077cb242"
+      ],
+      [
+        "trashnet",
+        "9e0329a6314c73b7eebc5059b71a008b08713842b63aaf539a4aebf8fb0fb04c"
+      ],
+      [
+        "realwaste",
+        "00fab465c7ad2b0a2087884728ec4fd964b5bfa918279ebf1a3c11da092b6f01"
+      ],
+      [
+        "realwaste",
+        "04b9130ea61e6208212216b5116d55e3d57be75f964f0dd1478ca2ba63d72989"
+      ],
+      [
+        "realwaste",
+        "a7eaa51de7030b0c1d67c47569c856a82861a8e5241d2b357412cd3524d22c8c"
+      ],
+      [
+        "trashnet",
+        "27771075c59610a354ac364f7c6888feeee504d972c47757636b5c1e154b35d4"
+      ],
+      [
+        "trashnet",
+        "c25d3ecc50da59d3217439a3b9f71226c0ff4713aaa30879f33ed033b6384aa2"
+      ],
+      [
+        "trashnet",
+        "c07b42f03432fbbccce3e1553bde7ff4172a1c6ea9565e904f1f41e21bc50775"
+      ],
+      [
+        "trashnet",
+        "3217142b5143035f3c08f435218ca37bd76b223ce658f15564851779881c2dd6"
+      ],
+      [
+        "trashnet",
+        "5ca0f1ee0d46a2f8e7bef2a4811d4964e7d7148a1accc63bd2e2db613b8ce7b5"
+      ],
+      [
+        "realwaste",
+        "13fe9128c43a2136584978297ec2e8478b8371f5333e91c4c14f31c0ea518232"
+      ],
+      [
+        "realwaste",
+        "9c40853acb34bfd4a27d58375a2ef8ea20571891af11428622d4e1f9f42d4305"
+      ],
+      [
+        "trashnet",
+        "82f64a126aa9926f064498c0eeb96b531d10f5229dc581af67798e67333d8313"
+      ],
+      [
+        "realwaste",
+        "d39bd0f6b7037d11ec75baa518d340d40060693d6e770e7126359fcc682e5d2b"
+      ],
+      [
+        "trashnet",
+        "9dda8b7476e6cb21d8a00559836ddddbb1efb09e051f12730603b740c3efaf04"
+      ],
+      [
+        "realwaste",
+        "775a9bcd51fffead4f1d5339a0651642a08c1c0076f9ae4f49979b4f91d50502"
+      ],
+      [
+        "trashnet",
+        "385ea1c0c936eccd302387893be84ac5b6ff2746302a3945e9c68a00711c8baa"
+      ],
+      [
+        "realwaste",
+        "47a303f22bb614c214fd7d3da7daa402efd69d230ed3ebb8f44ece6cb241a851"
+      ],
+      [
+        "realwaste",
+        "86519e304029dc5d1c8d26e038c81f8583658142aa7b0171d3768d45bb9ba83c"
+      ],
+      [
+        "realwaste",
+        "80f06e56eac4e7656cd69d4ed7489b6fd515752ffc34e41e31e212d45cea1856"
+      ],
+      [
+        "realwaste",
+        "bba489206a4802b2ef22df84337459b4c76d7d9d61dfd575d6339e4e04ba0b71"
+      ],
+      [
+        "realwaste",
+        "0ac99ffa7d8c902ff068b223e17d63a90c43e3e5f4d72773490d1dd830f8cfe7"
+      ],
+      [
+        "realwaste",
+        "7bc009a1b3418a9aa06cfef318b961b2677e86421296d0fb2d7dfc70bc9b75cf"
+      ],
+      [
+        "trashnet",
+        "aee1573965101194258ce882671d25b9b3b29671f4a8a11d2cf9ec2b18228843"
+      ],
+      [
+        "trashnet",
+        "386bdb45926707fcb92aa5d593818e4ec2e07275ea6d23e972ca14fff5d82313"
+      ],
+      [
+        "trashnet",
+        "9f4df8c830200f5348445c6329a9fa29b93d0b589c955dc28fa1d001571b1246"
+      ],
+      [
+        "trashnet",
+        "6216718e2e7043ece9c6279f436d675d864501baecc82d005301d1cad8cfc8f0"
+      ],
+      [
+        "trashnet",
+        "2aace1acda591423dfd9672cc23aa9d5ece6ff9a60e14b5100f6f261f36c58b7"
+      ],
+      [
+        "trashnet",
+        "c193fc3c060be46996599672b7049b6e03492d09e842153360dd9ec473aeab27"
+      ],
+      [
+        "realwaste",
+        "6c18f6db40501186bbb38893d4f4bb30254ef46b24fb2925414b19e317ae2100"
+      ],
+      [
+        "trashnet",
+        "c66592e1d657646e2572ca9bd7612a56267cb3d19f451f1b0839a83dfd25a77c"
+      ],
+      [
+        "trashnet",
+        "1c17a1990f7fda017b44d6456e1e413adbc74b904c566481bfefd759be83c4dd"
+      ],
+      [
+        "trashnet",
+        "cdd562e621515f61e29c07cd213e3813317b3d6562cf43289feff5cf1e1a9522"
+      ],
+      [
+        "trashnet",
+        "b44102b924275a4fe431858bbc762ac547fa6bd15867463281024468f8cfc255"
+      ],
+      [
+        "realwaste",
+        "ab245398c5eea60d8e1027083b2819e2dab36ad7902d9f813e4590e7d1812ab0"
+      ],
+      [
+        "realwaste",
+        "86d7f88d66c17001e56ec444fe69ef25123f1a3617c0895dc7930b9d6da5e65a"
+      ],
+      [
+        "realwaste",
+        "ec5f7ba2ce8a70bbc7d89e7ba5eb7af9c50e15f0922fd8df7d363999fa3560c0"
+      ],
+      [
+        "realwaste",
+        "8af9a4f0e06243286a0d30123ce4146e0057668da6b9e95c691a9d0c67ff6ef7"
+      ],
+      [
+        "trashnet",
+        "9882b11c7d8edfdb28f917b7b43410ea0d2d92b32b6002aa680ab287b8ec99c4"
+      ],
+      [
+        "trashnet",
+        "ba96595173c1cd9dc18ef8ea979b9c9b0cbdb70e1fc12a6009c24adc1601d0ac"
+      ],
+      [
+        "trashnet",
+        "c5ff76125613dcd1b7d5f89240fbefa194e377d8ca2d752a049021b4e2085044"
+      ],
+      [
+        "realwaste",
+        "be9e4ee329eb764400a11ba2fd67a7d2aec2e846ab6fceeff7b9196f9679c184"
+      ],
+      [
+        "trashnet",
+        "29b17c655a5e25af609b4dd61e9a775c11695e94d5a8be56c532ca06f7381f6b"
+      ],
+      [
+        "realwaste",
+        "4aa708fe7dcd693505f8135c75524688776b67f14f4e89964472a7e2b44fefe2"
+      ],
+      [
+        "trashnet",
+        "09441e509783cfb52d2bff86af8f24c2ff3b6a1cbf3daa86c38f1923fa303f6e"
+      ],
+      [
+        "realwaste",
+        "dc1529784aa72dafe4571d09ac59e1fc77bcae36a1febfbc3bd85cc6e4756ca3"
+      ],
+      [
+        "realwaste",
+        "ab23c440722e2802d77ec04963bd3ca5b46cd040c72107e669bf08bd6f372ea9"
+      ],
+      [
+        "trashnet",
+        "328fe786b9d8d7f0a152172bac9be2e10964634dd99e927621b64f220eff5ac1"
+      ],
+      [
+        "trashnet",
+        "1c5afb84bbaf4298dc75bf53fb6f2711a7f6b60692aba931491b2e1a2781b7c5"
+      ],
+      [
+        "realwaste",
+        "8d065bac486a925afb708d841a5c78147177d49827e2ee59ca1f611420a3f735"
+      ],
+      [
+        "trashnet",
+        "46e4bcaa7bfc63eb46baf6d1b8777b63cd3f8e4bb18086fe8489443243c08187"
+      ],
+      [
+        "trashnet",
+        "d577967a773dd3706f11446891a806ed8ff7b4fd43c4fe044496ea8a756b15b2"
+      ],
+      [
+        "realwaste",
+        "3c0eb9f766287cfaa6f48cad35e70198aa536cd150bca440b415605398d8f770"
+      ],
+      [
+        "trashnet",
+        "019ab45c825b64d69004e65a02713297425f23ca6dab5174c70ffca0b3aca9d4"
+      ],
+      [
+        "trashnet",
+        "ec2b6320a60bda8821e1afc438e689f7677f0ee16029a266c5de9b69f3f0d20a"
+      ],
+      [
+        "trashnet",
+        "8067e2d510922e99bfb3a288660777c14ac56b53f27b4b1c6dd12f57bb00b710"
+      ],
+      [
+        "realwaste",
+        "9ff2d6d050a376a9b25b01aecebdfa9fcc99a84909a254792dc51be4b60b8f5b"
+      ],
+      [
+        "realwaste",
+        "9159670391ecc9e1fb37ccfc219929afb9776577236d58604102ef3fe1a6f668"
+      ],
+      [
+        "trashnet",
+        "9e35f99c2853f2369d90e469ffcb0362b72fe92dfe63baa340b94b5f454cce9b"
+      ],
+      [
+        "realwaste",
+        "b0de228b0b45d75e43cf14d42ad070be54ff3560c94d7f7b592db46ff0d44200"
+      ],
+      [
+        "realwaste",
+        "fe9d8a4a25102ccaa303d0fbd6ab9bad4f976824f15b587467d3a97954f5339c"
+      ],
+      [
+        "trashnet",
+        "ad0e3be1b1d0e9d002cd38f539ef0e5688faead8412956a0fa17b762bc31d70f"
+      ],
+      [
+        "realwaste",
+        "586b5eded63f72b044c1f2497eb75bb3ffeef2392d9dd09fa0dae03bea6e71f2"
+      ],
+      [
+        "realwaste",
+        "9d74a5f56af7bdb39375345a0d6af95b67f6bbb9b4f077a1cfd9b55e2adbc481"
+      ],
+      [
+        "trashnet",
+        "085e7dcb756b6787fdf8d4f368453c93b2cbec84d2a86d52c6dca4abf518b9fb"
+      ],
+      [
+        "realwaste",
+        "98af79e02be0abd5046fc4b07a3553a1781d58e26399aed570eee1e2520f3576"
+      ],
+      [
+        "trashnet",
+        "40f8e669002bc3ae6bfba44ad6e414b7e076380a0d45df929c55cb003a7398a9"
+      ],
+      [
+        "realwaste",
+        "559e63046420051d379e2dabde2b7163ca8e0b13c8fdb927555218082b630aec"
+      ],
+      [
+        "trashnet",
+        "92303dd1a6ad4e9eef64fa8af3ab8ecafca2ae34d6a9d4e56fc404ce571863a0"
+      ],
+      [
+        "realwaste",
+        "81cd150b746c7011d3404d929e8ec69edcdeffa142f988355124784cc761f54c"
+      ],
+      [
+        "realwaste",
+        "20a2159a67f257eaea2308820380a8ddeb3b334c28bf93c989eb7e1a364d28be"
+      ],
+      [
+        "realwaste",
+        "07b38a126ca5a7cf31b83b03586bf215ba2501e19c83133d638ce4d8d9610568"
+      ],
+      [
+        "trashnet",
+        "9aee0309b09df433c2ed8c6f49a5f6377f0eacb3493fd9074fcc911d6aa63160"
+      ],
+      [
+        "trashnet",
+        "c4a2e39ccbb9674754c5690dc409e8220ab3d1fdd1d537acd8439175877e8696"
+      ],
+      [
+        "trashnet",
+        "6bad813bfe22475e4fb647c6aa13643b59ec144feb51626d0b7148c5282749f2"
+      ],
+      [
+        "realwaste",
+        "da23704e0b8edda2e4efa5d2d6b282e1eee15ec1b154ec5f47f90f825bb0d4b2"
+      ]
+    ]
+  },
+  "precision": "fp32",
+  "scenarios": {
+    "cpu_primary": {
+      "device": "cpu",
+      "threads": 4
+    },
+    "cpu_secondary": {
+      "device": "cpu",
+      "threads": 1
+    },
+    "cuda": {
+      "device": "cuda:0",
+      "threads": 4
+    }
+  },
+  "candidates": {
+    "waste_cnn": {
+      "key": "waste_cnn-42",
+      "model": "waste_cnn",
+      "seed": 42,
+      "run_id": "phase5a-711e050b50b743f29b69530d52b847e8",
+      "checkpoint": "experiments/demo/waste_cnn.pt",
+      "checkpoint_sha256": "f9a12f05526a01d072237ad92054d90c6cc476306ecfcfc487f71aab89403476",
+      "config_sha256": "43bceb8050dd0a9d0ab16836eaea831853adeefae818ca061635579fa961f06e",
+      "validation": {
+        "trashnet": {
+          "samples": 359,
+          "loss": 0.7056026910340886,
+          "accuracy": 0.754874651810585,
+          "macro_f1": 0.7487386501185764,
+          "weighted_f1": 0.750048909596353,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.8571428571428571,
+              "recall": 0.8852459016393442,
+              "f1": 0.8709677419354839,
+              "support": 61
+            },
+            "glass": {
+              "precision": 0.6116504854368932,
+              "recall": 0.84,
+              "f1": 0.7078651685393258,
+              "support": 75
+            },
+            "metal": {
+              "precision": 0.813953488372093,
+              "recall": 0.5645161290322581,
+              "f1": 0.6666666666666666,
+              "support": 62
+            },
+            "paper": {
+              "precision": 0.7523809523809524,
+              "recall": 0.8876404494382022,
+              "f1": 0.8144329896907216,
+              "support": 89
+            },
+            "plastic": {
+              "precision": 0.8888888888888888,
+              "recall": 0.5555555555555556,
+              "f1": 0.6837606837606838,
+              "support": 72
+            }
+          },
+          "confusion_matrix": [
+            [
+              54,
+              1,
+              0,
+              6,
+              0
+            ],
+            [
+              3,
+              63,
+              3,
+              3,
+              3
+            ],
+            [
+              0,
+              17,
+              35,
+              9,
+              1
+            ],
+            [
+              4,
+              3,
+              2,
+              79,
+              1
+            ],
+            [
+              2,
+              19,
+              3,
+              8,
+              40
+            ]
+          ]
+        },
+        "realwaste": {
+          "samples": 618,
+          "loss": 5.523216482890848,
+          "accuracy": 0.3058252427184466,
+          "macro_f1": 0.260013783692721,
+          "weighted_f1": 0.271305061755687,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.8918918918918919,
+              "recall": 0.358695652173913,
+              "f1": 0.5116279069767442,
+              "support": 92
+            },
+            "glass": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 84
+            },
+            "metal": {
+              "precision": 0.17647058823529413,
+              "recall": 0.0379746835443038,
+              "f1": 0.0625,
+              "support": 158
+            },
+            "paper": {
+              "precision": 0.18181818181818182,
+              "recall": 0.54,
+              "f1": 0.27204030226700254,
+              "support": 100
+            },
+            "plastic": {
+              "precision": 0.401673640167364,
+              "recall": 0.5217391304347826,
+              "f1": 0.45390070921985815,
+              "support": 184
+            }
+          },
+          "confusion_matrix": [
+            [
+              33,
+              3,
+              8,
+              17,
+              31
+            ],
+            [
+              1,
+              0,
+              1,
+              19,
+              63
+            ],
+            [
+              0,
+              2,
+              6,
+              126,
+              24
+            ],
+            [
+              3,
+              6,
+              12,
+              54,
+              25
+            ],
+            [
+              0,
+              0,
+              7,
+              81,
+              96
+            ]
+          ]
+        }
+      },
+      "full_checkpoint_bytes": 4797064,
+      "accuracy": {
+        "trashnet": {
+          "mean": 0.7133003201339952,
+          "sample_sd": 0.04373072328084106,
+          "ci95": [
+            0.6737229893295038,
+            0.7483345413659015
+          ]
+        },
+        "realwaste": {
+          "mean": 0.2301643461871504,
+          "sample_sd": 0.05158060877760955,
+          "ci95": [
+            0.20618295205778667,
+            0.252560297275833
+          ]
+        }
+      }
+    },
+    "mobilenet_v3_small_pretrained": {
+      "key": "mobilenet_v3_small_pretrained-42",
+      "model": "mobilenet_v3_small_pretrained",
+      "seed": 42,
+      "run_id": "phase5a-d9f0be9a457d4450945c9504d297c9fc",
+      "checkpoint": "experiments/demo/mobilenet_v3_small_pretrained.pt",
+      "checkpoint_sha256": "9c1210a0996302e29070c5c6bc015fded0d10b7c81aea053d3f839669d1dd969",
+      "config_sha256": "af06dc52ce975aa97f4ce386eae0bf2428d385e4e16863461cd831b6f5dbf7fb",
+      "validation": {
+        "trashnet": {
+          "samples": 359,
+          "loss": 0.20876190597632469,
+          "accuracy": 0.9303621169916435,
+          "macro_f1": 0.929830481968286,
+          "weighted_f1": 0.9304195035908154,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.9508196721311475,
+              "recall": 0.9508196721311475,
+              "f1": 0.9508196721311475,
+              "support": 61
+            },
+            "glass": {
+              "precision": 0.8875,
+              "recall": 0.9466666666666667,
+              "f1": 0.9161290322580645,
+              "support": 75
+            },
+            "metal": {
+              "precision": 0.9649122807017544,
+              "recall": 0.8870967741935484,
+              "f1": 0.9243697478991597,
+              "support": 62
+            },
+            "paper": {
+              "precision": 0.9550561797752809,
+              "recall": 0.9550561797752809,
+              "f1": 0.9550561797752809,
+              "support": 89
+            },
+            "plastic": {
+              "precision": 0.9027777777777778,
+              "recall": 0.9027777777777778,
+              "f1": 0.9027777777777778,
+              "support": 72
+            }
+          },
+          "confusion_matrix": [
+            [
+              58,
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              71,
+              2,
+              0,
+              2
+            ],
+            [
+              1,
+              3,
+              55,
+              0,
+              3
+            ],
+            [
+              0,
+              2,
+              0,
+              85,
+              2
+            ],
+            [
+              2,
+              4,
+              0,
+              1,
+              65
+            ]
+          ]
+        },
+        "realwaste": {
+          "samples": 618,
+          "loss": 1.3129596189387793,
+          "accuracy": 0.5550161812297735,
+          "macro_f1": 0.5240772049992903,
+          "weighted_f1": 0.5504242659774186,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.38461538461538464,
+              "recall": 0.4891304347826087,
+              "f1": 0.430622009569378,
+              "support": 92
+            },
+            "glass": {
+              "precision": 0.5098039215686274,
+              "recall": 0.30952380952380953,
+              "f1": 0.3851851851851852,
+              "support": 84
+            },
+            "metal": {
+              "precision": 0.6108108108108108,
+              "recall": 0.7151898734177216,
+              "f1": 0.6588921282798834,
+              "support": 158
+            },
+            "paper": {
+              "precision": 0.6811594202898551,
+              "recall": 0.47,
+              "f1": 0.5562130177514792,
+              "support": 100
+            },
+            "plastic": {
+              "precision": 0.5714285714285714,
+              "recall": 0.6086956521739131,
+              "f1": 0.5894736842105263,
+              "support": 184
+            }
+          },
+          "confusion_matrix": [
+            [
+              45,
+              1,
+              20,
+              13,
+              13
+            ],
+            [
+              3,
+              26,
+              14,
+              1,
+              40
+            ],
+            [
+              16,
+              12,
+              113,
+              3,
+              14
+            ],
+            [
+              24,
+              2,
+              10,
+              47,
+              17
+            ],
+            [
+              29,
+              10,
+              28,
+              5,
+              112
+            ]
+          ]
+        }
+      },
+      "full_checkpoint_bytes": 18583993,
+      "accuracy": {
+        "trashnet": {
+          "mean": 0.920876979898134,
+          "sample_sd": 0.0078009795780045275,
+          "ci95": [
+            0.8984663612269725,
+            0.9426739364619758
+          ]
+        },
+        "realwaste": {
+          "mean": 0.5129710096189161,
+          "sample_sd": 0.018334198206604018,
+          "ci95": [
+            0.47339999958165424,
+            0.5484327544002852
+          ]
+        }
+      }
+    },
+    "mobilenet_v3_large_pretrained": {
+      "key": "mobilenet_v3_large_pretrained-42",
+      "model": "mobilenet_v3_large_pretrained",
+      "seed": 42,
+      "run_id": "phase5a-8353f0c8a77847378954b85b4b1db4f8",
+      "checkpoint": "experiments/demo/mobilenet_v3_large_pretrained.pt",
+      "checkpoint_sha256": "b0f890cbc81db74141850849f3130a5c870d37d78203018d7525b7a5604096a5",
+      "config_sha256": "e6500ce8f959e5a6f44c1a6313c4ab907ae5330cacdeffbb47c42f46bfdfcd62",
+      "validation": {
+        "trashnet": {
+          "samples": 359,
+          "loss": 0.26680214956667386,
+          "accuracy": 0.9192200557103064,
+          "macro_f1": 0.9179731909647483,
+          "weighted_f1": 0.9191069485015727,
+          "per_class": {
+            "cardboard": {
+              "precision": 1.0,
+              "recall": 0.9016393442622951,
+              "f1": 0.9482758620689655,
+              "support": 61
+            },
+            "glass": {
+              "precision": 0.8390804597701149,
+              "recall": 0.9733333333333334,
+              "f1": 0.9012345679012346,
+              "support": 75
+            },
+            "metal": {
+              "precision": 0.9803921568627451,
+              "recall": 0.8064516129032258,
+              "f1": 0.8849557522123894,
+              "support": 62
+            },
+            "paper": {
+              "precision": 0.9247311827956989,
+              "recall": 0.9662921348314607,
+              "f1": 0.945054945054945,
+              "support": 89
+            },
+            "plastic": {
+              "precision": 0.9041095890410958,
+              "recall": 0.9166666666666666,
+              "f1": 0.9103448275862069,
+              "support": 72
+            }
+          },
+          "confusion_matrix": [
+            [
+              55,
+              0,
+              1,
+              4,
+              1
+            ],
+            [
+              0,
+              73,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              8,
+              50,
+              1,
+              3
+            ],
+            [
+              0,
+              2,
+              0,
+              86,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              2,
+              66
+            ]
+          ]
+        },
+        "realwaste": {
+          "samples": 618,
+          "loss": 1.241133527269641,
+          "accuracy": 0.6245954692556634,
+          "macro_f1": 0.5869790406002559,
+          "weighted_f1": 0.6088397608343675,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.7058823529411765,
+              "recall": 0.2608695652173913,
+              "f1": 0.38095238095238093,
+              "support": 92
+            },
+            "glass": {
+              "precision": 0.6197183098591549,
+              "recall": 0.5238095238095238,
+              "f1": 0.567741935483871,
+              "support": 84
+            },
+            "metal": {
+              "precision": 0.6280193236714976,
+              "recall": 0.8227848101265823,
+              "f1": 0.7123287671232876,
+              "support": 158
+            },
+            "paper": {
+              "precision": 0.6526315789473685,
+              "recall": 0.62,
+              "f1": 0.6358974358974359,
+              "support": 100
+            },
+            "plastic": {
+              "precision": 0.5971563981042654,
+              "recall": 0.6847826086956522,
+              "f1": 0.6379746835443038,
+              "support": 184
+            }
+          },
+          "confusion_matrix": [
+            [
+              24,
+              0,
+              24,
+              24,
+              20
+            ],
+            [
+              2,
+              44,
+              5,
+              2,
+              31
+            ],
+            [
+              1,
+              14,
+              130,
+              3,
+              10
+            ],
+            [
+              4,
+              1,
+              9,
+              62,
+              24
+            ],
+            [
+              3,
+              12,
+              39,
+              4,
+              126
+            ]
+          ]
+        }
+      },
+      "full_checkpoint_bytes": 50905905,
+      "accuracy": {
+        "trashnet": {
+          "mean": 0.936599770352923,
+          "sample_sd": 0.01646763752679402,
+          "ci95": [
+            0.9155951679500677,
+            0.9561387806271833
+          ]
+        },
+        "realwaste": {
+          "mean": 0.5602888065325092,
+          "sample_sd": 0.03209329816734111,
+          "ci95": [
+            0.5229193961849644,
+            0.5941043403020292
+          ]
+        }
+      }
+    },
+    "efficientnet_b0_pretrained": {
+      "key": "efficientnet_b0_pretrained-42",
+      "model": "efficientnet_b0_pretrained",
+      "seed": 42,
+      "run_id": "phase5a-52faaadc56bd47c5b487536f6a93237d",
+      "checkpoint": "experiments/demo/efficientnet_b0_pretrained.pt",
+      "checkpoint_sha256": "86ce3beb3f7ddc15a249ef0ab1d8381611fbb955573e1663c4f1306898f9c605",
+      "config_sha256": "73c3949c3e54c6127e88c49e10f7d27f8cb3f349d024e7284ad0420fad91622f",
+      "validation": {
+        "trashnet": {
+          "samples": 359,
+          "loss": 0.15341691720535497,
+          "accuracy": 0.9498607242339833,
+          "macro_f1": 0.9506650376863307,
+          "weighted_f1": 0.9499961088710861,
+          "per_class": {
+            "cardboard": {
+              "precision": 1.0,
+              "recall": 0.9344262295081968,
+              "f1": 0.9661016949152542,
+              "support": 61
+            },
+            "glass": {
+              "precision": 0.935064935064935,
+              "recall": 0.96,
+              "f1": 0.9473684210526315,
+              "support": 75
+            },
+            "metal": {
+              "precision": 1.0,
+              "recall": 0.9354838709677419,
+              "f1": 0.9666666666666667,
+              "support": 62
+            },
+            "paper": {
+              "precision": 0.9263157894736842,
+              "recall": 0.9887640449438202,
+              "f1": 0.9565217391304348,
+              "support": 89
+            },
+            "plastic": {
+              "precision": 0.9166666666666666,
+              "recall": 0.9166666666666666,
+              "f1": 0.9166666666666666,
+              "support": 72
+            }
+          },
+          "confusion_matrix": [
+            [
+              57,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              72,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              2,
+              58,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              88,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              3,
+              66
+            ]
+          ]
+        },
+        "realwaste": {
+          "samples": 618,
+          "loss": 1.263948811103611,
+          "accuracy": 0.5825242718446602,
+          "macro_f1": 0.5551326190123004,
+          "weighted_f1": 0.5787229104127437,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.43157894736842106,
+              "recall": 0.44565217391304346,
+              "f1": 0.4385026737967914,
+              "support": 92
+            },
+            "glass": {
+              "precision": 0.5333333333333333,
+              "recall": 0.38095238095238093,
+              "f1": 0.4444444444444444,
+              "support": 84
+            },
+            "metal": {
+              "precision": 0.6514285714285715,
+              "recall": 0.7215189873417721,
+              "f1": 0.6846846846846847,
+              "support": 158
+            },
+            "paper": {
+              "precision": 0.5922330097087378,
+              "recall": 0.61,
+              "f1": 0.6009852216748769,
+              "support": 100
+            },
+            "plastic": {
+              "precision": 0.6054054054054054,
+              "recall": 0.6086956521739131,
+              "f1": 0.6070460704607046,
+              "support": 184
+            }
+          },
+          "confusion_matrix": [
+            [
+              41,
+              2,
+              19,
+              25,
+              5
+            ],
+            [
+              3,
+              32,
+              7,
+              1,
+              41
+            ],
+            [
+              12,
+              16,
+              114,
+              4,
+              12
+            ],
+            [
+              15,
+              2,
+              7,
+              61,
+              15
+            ],
+            [
+              24,
+              8,
+              28,
+              12,
+              112
+            ]
+          ]
+        }
+      },
+      "full_checkpoint_bytes": 48704555,
+      "accuracy": {
+        "trashnet": {
+          "mean": 0.95148949833593,
+          "sample_sd": 0.006976036217860444,
+          "ci95": [
+            0.9331373740417855,
+            0.968591043296275
+          ]
+        },
+        "realwaste": {
+          "mean": 0.5361559590510531,
+          "sample_sd": 0.037991531692018556,
+          "ci95": [
+            0.49915462430545904,
+            0.5671923089508711
+          ]
+        }
+      }
+    },
+    "mobilenet_v3_small_scratch": {
+      "key": "mobilenet_v3_small_scratch-42",
+      "model": "mobilenet_v3_small_scratch",
+      "seed": 42,
+      "run_id": "phase5a-af40cb6e3adc436d82773306a6ef58d6",
+      "checkpoint": "experiments/demo/mobilenet_v3_small_scratch.pt",
+      "checkpoint_sha256": "bc7f634e18402e09165f875b9651faade1fb12e3ae712a7df8d736a4f4844339",
+      "config_sha256": "00c658f9cf2abae5c97feb56a2c0d5f615583bcaf993d2652fb012e0ea45ffa6",
+      "validation": {
+        "trashnet": {
+          "samples": 359,
+          "loss": 1.6096388622910864,
+          "accuracy": 0.20055710306406685,
+          "macro_f1": 0.0668213457076566,
+          "weighted_f1": 0.06700747758985065,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 61
+            },
+            "glass": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 75
+            },
+            "metal": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 62
+            },
+            "paper": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 89
+            },
+            "plastic": {
+              "precision": 0.20055710306406685,
+              "recall": 1.0,
+              "f1": 0.33410672853828305,
+              "support": 72
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              61
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              75
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              62
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              89
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              72
+            ]
+          ]
+        },
+        "realwaste": {
+          "samples": 618,
+          "loss": 1.609498255461165,
+          "accuracy": 0.2977346278317152,
+          "macro_f1": 0.09177057356608478,
+          "weighted_f1": 0.1366163878330065,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 92
+            },
+            "glass": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 84
+            },
+            "metal": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 158
+            },
+            "paper": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 100
+            },
+            "plastic": {
+              "precision": 0.2977346278317152,
+              "recall": 1.0,
+              "f1": 0.45885286783042395,
+              "support": 184
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              92
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              84
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              158
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              100
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              184
+            ]
+          ]
+        }
+      },
+      "full_checkpoint_bytes": 18577401,
+      "accuracy": {
+        "trashnet": {
+          "mean": 0.06835673121130796,
+          "sample_sd": 0.0013296828507644441,
+          "ci95": [
+            0.06074566260612773,
+            0.07577550903352358
+          ]
+        },
+        "realwaste": {
+          "mean": 0.062499023097526835,
+          "sample_sd": 0.02534990631392947,
+          "ci95": [
+            0.056722941701528855,
+            0.0679836666613574
+          ]
+        }
+      }
+    },
+    "waste_cnn-adapt-0": {
+      "key": "waste_cnn-42-0",
+      "model": "waste_cnn",
+      "seed": 42,
+      "run_id": "phase7-787dbeafa0a64bc494b4a7f67551714d",
+      "checkpoint": "experiments/demo/waste_cnn-adapt-0.pt",
+      "checkpoint_sha256": "4f839e6a9d5646a034df3075adcf3d73e207cdda958dacdb9a4f661c981ea9f4",
+      "config_sha256": "7df6a769471ae96860442087cb50d95cf3516db76f27260bd6d0d2da3b57895b",
+      "validation": {
+        "trashnet": {
+          "samples": 359,
+          "loss": 0.5947219033759285,
+          "accuracy": 0.7910863509749304,
+          "macro_f1": 0.7864443223225055,
+          "weighted_f1": 0.7886790575634404,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.8833333333333333,
+              "recall": 0.8688524590163934,
+              "f1": 0.8760330578512396,
+              "support": 61
+            },
+            "glass": {
+              "precision": 0.7058823529411765,
+              "recall": 0.8,
+              "f1": 0.75,
+              "support": 75
+            },
+            "metal": {
+              "precision": 0.75,
+              "recall": 0.6774193548387096,
+              "f1": 0.711864406779661,
+              "support": 62
+            },
+            "paper": {
+              "precision": 0.7961165048543689,
+              "recall": 0.9213483146067416,
+              "f1": 0.8541666666666666,
+              "support": 89
+            },
+            "plastic": {
+              "precision": 0.8545454545454545,
+              "recall": 0.6527777777777778,
+              "f1": 0.7401574803149606,
+              "support": 72
+            }
+          },
+          "confusion_matrix": [
+            [
+              53,
+              0,
+              1,
+              7,
+              0
+            ],
+            [
+              3,
+              60,
+              7,
+              1,
+              4
+            ],
+            [
+              0,
+              11,
+              42,
+              5,
+              4
+            ],
+            [
+              2,
+              3,
+              2,
+              82,
+              0
+            ],
+            [
+              2,
+              11,
+              4,
+              8,
+              47
+            ]
+          ]
+        },
+        "realwaste": {
+          "samples": 618,
+          "loss": 4.840262309825922,
+          "accuracy": 0.30258899676375406,
+          "macro_f1": 0.21104908870463848,
+          "weighted_f1": 0.2383184292664819,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.8333333333333334,
+              "recall": 0.16304347826086957,
+              "f1": 0.2727272727272727,
+              "support": 92
+            },
+            "glass": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 84
+            },
+            "metal": {
+              "precision": 0.21428571428571427,
+              "recall": 0.0189873417721519,
+              "f1": 0.03488372093023256,
+              "support": 158
+            },
+            "paper": {
+              "precision": 0.17037037037037037,
+              "recall": 0.46,
+              "f1": 0.24864864864864866,
+              "support": 100
+            },
+            "plastic": {
+              "precision": 0.39805825242718446,
+              "recall": 0.6684782608695652,
+              "f1": 0.49898580121703856,
+              "support": 184
+            }
+          },
+          "confusion_matrix": [
+            [
+              15,
+              2,
+              4,
+              30,
+              41
+            ],
+            [
+              1,
+              0,
+              0,
+              19,
+              64
+            ],
+            [
+              0,
+              0,
+              3,
+              117,
+              38
+            ],
+            [
+              1,
+              4,
+              6,
+              46,
+              43
+            ],
+            [
+              1,
+              1,
+              1,
+              58,
+              123
+            ]
+          ]
+        }
+      },
+      "full_checkpoint_bytes": 4889608,
+      "accuracy": {
+        "trashnet": {
+          "mean": 0.7515897140667039,
+          "sample_sd": 0.03983134561288883,
+          "ci95": [
+            0.7101149491124727,
+            0.7884714695303996
+          ]
+        },
+        "realwaste": {
+          "mean": 0.212376538618977,
+          "sample_sd": 0.03028412792555749,
+          "ci95": [
+            0.18764282002127183,
+            0.23529930183863562
+          ]
+        }
+      }
+    },
+    "waste_cnn-adapt-0.1": {
+      "key": "waste_cnn-42-0.1",
+      "model": "waste_cnn",
+      "seed": 42,
+      "run_id": "phase7-2fc3c79ba2f84dd89990c1512cd68813",
+      "checkpoint": "experiments/demo/waste_cnn-adapt-0.1.pt",
+      "checkpoint_sha256": "239191f6de75d58221d325d5f734e083f18419f2b3f5d2769910385120940737",
+      "config_sha256": "c80e23d71dccedf2296b0164a6a1296b0aa24ae20f1b45f73b18cbf27b60f16f",
+      "validation": {
+        "trashnet": {
+          "samples": 359,
+          "loss": 0.7952343059449475,
+          "accuracy": 0.7103064066852368,
+          "macro_f1": 0.7106930578586319,
+          "weighted_f1": 0.7116425030768463,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.8064516129032258,
+              "recall": 0.819672131147541,
+              "f1": 0.8130081300813008,
+              "support": 61
+            },
+            "glass": {
+              "precision": 0.6021505376344086,
+              "recall": 0.7466666666666667,
+              "f1": 0.6666666666666666,
+              "support": 75
+            },
+            "metal": {
+              "precision": 0.6307692307692307,
+              "recall": 0.6612903225806451,
+              "f1": 0.6456692913385826,
+              "support": 62
+            },
+            "paper": {
+              "precision": 0.8205128205128205,
+              "recall": 0.7191011235955056,
+              "f1": 0.7664670658682635,
+              "support": 89
+            },
+            "plastic": {
+              "precision": 0.7213114754098361,
+              "recall": 0.6111111111111112,
+              "f1": 0.6616541353383458,
+              "support": 72
+            }
+          },
+          "confusion_matrix": [
+            [
+              50,
+              1,
+              4,
+              5,
+              1
+            ],
+            [
+              2,
+              56,
+              10,
+              2,
+              5
+            ],
+            [
+              4,
+              10,
+              41,
+              4,
+              3
+            ],
+            [
+              0,
+              13,
+              4,
+              64,
+              8
+            ],
+            [
+              6,
+              13,
+              6,
+              3,
+              44
+            ]
+          ]
+        },
+        "realwaste": {
+          "samples": 618,
+          "loss": 2.3030489281929043,
+          "accuracy": 0.3640776699029126,
+          "macro_f1": 0.31319425205979823,
+          "weighted_f1": 0.36659004320340693,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.28448275862068967,
+              "recall": 0.358695652173913,
+              "f1": 0.3173076923076923,
+              "support": 92
+            },
+            "glass": {
+              "precision": 0.07142857142857142,
+              "recall": 0.011904761904761904,
+              "f1": 0.02040816326530612,
+              "support": 84
+            },
+            "metal": {
+              "precision": 0.6086956521739131,
+              "recall": 0.4430379746835443,
+              "f1": 0.5128205128205128,
+              "support": 158
+            },
+            "paper": {
+              "precision": 0.15048543689320387,
+              "recall": 0.31,
+              "f1": 0.20261437908496732,
+              "support": 100
+            },
+            "plastic": {
+              "precision": 0.5389221556886228,
+              "recall": 0.4891304347826087,
+              "f1": 0.5128205128205128,
+              "support": 184
+            }
+          },
+          "confusion_matrix": [
+            [
+              33,
+              2,
+              20,
+              29,
+              8
+            ],
+            [
+              18,
+              1,
+              4,
+              22,
+              39
+            ],
+            [
+              7,
+              1,
+              70,
+              58,
+              22
+            ],
+            [
+              41,
+              5,
+              15,
+              31,
+              8
+            ],
+            [
+              17,
+              5,
+              6,
+              66,
+              90
+            ]
+          ]
+        }
+      },
+      "full_checkpoint_bytes": 4863112,
+      "accuracy": {
+        "trashnet": {
+          "mean": 0.6780773205903602,
+          "sample_sd": 0.03208210300484558,
+          "ci95": [
+            0.6314345443327919,
+            0.7183581863962701
+          ]
+        },
+        "realwaste": {
+          "mean": 0.30876741081872416,
+          "sample_sd": 0.031133147380911854,
+          "ci95": [
+            0.28095673639029584,
+            0.33638834619225566
+          ]
+        }
+      }
+    },
+    "waste_cnn-adapt-0.25": {
+      "key": "waste_cnn-42-0.25",
+      "model": "waste_cnn",
+      "seed": 42,
+      "run_id": "phase7-49381657ddc24c9faae07b451475e750",
+      "checkpoint": "experiments/demo/waste_cnn-adapt-0.25.pt",
+      "checkpoint_sha256": "8ad0c2f63547ae1d045740295dcb4903f1f2225557f3022751e9fb25bed724fa",
+      "config_sha256": "56b2e0a1e06eeb674b6c3b1c444fce14871aeb66dae8a1fa4fe42bbc55a88a24",
+      "validation": {
+        "trashnet": {
+          "samples": 359,
+          "loss": 0.7867503156236951,
+          "accuracy": 0.6991643454038997,
+          "macro_f1": 0.697275811735308,
+          "weighted_f1": 0.6986229513373262,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.7536231884057971,
+              "recall": 0.8524590163934426,
+              "f1": 0.8,
+              "support": 61
+            },
+            "glass": {
+              "precision": 0.6111111111111112,
+              "recall": 0.7333333333333333,
+              "f1": 0.6666666666666666,
+              "support": 75
+            },
+            "metal": {
+              "precision": 0.6190476190476191,
+              "recall": 0.6290322580645161,
+              "f1": 0.624,
+              "support": 62
+            },
+            "paper": {
+              "precision": 0.8076923076923077,
+              "recall": 0.7078651685393258,
+              "f1": 0.7544910179640718,
+              "support": 89
+            },
+            "plastic": {
+              "precision": 0.711864406779661,
+              "recall": 0.5833333333333334,
+              "f1": 0.6412213740458015,
+              "support": 72
+            }
+          },
+          "confusion_matrix": [
+            [
+              52,
+              0,
+              3,
+              5,
+              1
+            ],
+            [
+              2,
+              55,
+              10,
+              3,
+              5
+            ],
+            [
+              5,
+              11,
+              39,
+              4,
+              3
+            ],
+            [
+              3,
+              10,
+              5,
+              63,
+              8
+            ],
+            [
+              7,
+              14,
+              6,
+              3,
+              42
+            ]
+          ]
+        },
+        "realwaste": {
+          "samples": 618,
+          "loss": 2.1767832708204446,
+          "accuracy": 0.3737864077669903,
+          "macro_f1": 0.314689617908634,
+          "weighted_f1": 0.3683183177095697,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.3076923076923077,
+              "recall": 0.34782608695652173,
+              "f1": 0.32653061224489793,
+              "support": 92
+            },
+            "glass": {
+              "precision": 0.08333333333333333,
+              "recall": 0.011904761904761904,
+              "f1": 0.020833333333333332,
+              "support": 84
+            },
+            "metal": {
+              "precision": 0.6170212765957447,
+              "recall": 0.3670886075949367,
+              "f1": 0.4603174603174603,
+              "support": 158
+            },
+            "paper": {
+              "precision": 0.15841584158415842,
+              "recall": 0.32,
+              "f1": 0.2119205298013245,
+              "support": 100
+            },
+            "plastic": {
+              "precision": 0.5242718446601942,
+              "recall": 0.5869565217391305,
+              "f1": 0.5538461538461539,
+              "support": 184
+            }
+          },
+          "confusion_matrix": [
+            [
+              32,
+              2,
+              17,
+              30,
+              11
+            ],
+            [
+              15,
+              1,
+              5,
+              17,
+              46
+            ],
+            [
+              6,
+              0,
+              58,
+              65,
+              29
+            ],
+            [
+              40,
+              5,
+              11,
+              32,
+              12
+            ],
+            [
+              11,
+              4,
+              3,
+              58,
+              108
+            ]
+          ]
+        }
+      },
+      "full_checkpoint_bytes": 4883720,
+      "accuracy": {
+        "trashnet": {
+          "mean": 0.6680760762865071,
+          "sample_sd": 0.02950712241365679,
+          "ci95": [
+            0.6223022774721478,
+            0.708982435162141
+          ]
+        },
+        "realwaste": {
+          "mean": 0.3146367866062547,
+          "sample_sd": 0.03338913276834496,
+          "ci95": [
+            0.2869746869609805,
+            0.3412164827845868
+          ]
+        }
+      }
+    },
+    "waste_cnn-adapt-0.5": {
+      "key": "waste_cnn-42-0.5",
+      "model": "waste_cnn",
+      "seed": 42,
+      "run_id": "phase7-43253f3198064f7083da944e4be6ca91",
+      "checkpoint": "experiments/demo/waste_cnn-adapt-0.5.pt",
+      "checkpoint_sha256": "fd44292bb048e66f5985752ca3d4768cace89347c31cdd8fd4f106e2ce4def81",
+      "config_sha256": "1c24c1d49de564f78f1c0f3a8b5eab3bc0b44f3f03bd719c6dfbc6e656846170",
+      "validation": {
+        "trashnet": {
+          "samples": 359,
+          "loss": 0.795148874059693,
+          "accuracy": 0.7047353760445683,
+          "macro_f1": 0.7029531795340909,
+          "weighted_f1": 0.7038952126511233,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.7361111111111112,
+              "recall": 0.8688524590163934,
+              "f1": 0.7969924812030075,
+              "support": 61
+            },
+            "glass": {
+              "precision": 0.6235294117647059,
+              "recall": 0.7066666666666667,
+              "f1": 0.6625,
+              "support": 75
+            },
+            "metal": {
+              "precision": 0.6111111111111112,
+              "recall": 0.7096774193548387,
+              "f1": 0.6567164179104478,
+              "support": 62
+            },
+            "paper": {
+              "precision": 0.8289473684210527,
+              "recall": 0.7078651685393258,
+              "f1": 0.7636363636363637,
+              "support": 89
+            },
+            "plastic": {
+              "precision": 0.7407407407407407,
+              "recall": 0.5555555555555556,
+              "f1": 0.6349206349206349,
+              "support": 72
+            }
+          },
+          "confusion_matrix": [
+            [
+              53,
+              0,
+              3,
+              4,
+              1
+            ],
+            [
+              2,
+              53,
+              13,
+              2,
+              5
+            ],
+            [
+              5,
+              8,
+              44,
+              4,
+              1
+            ],
+            [
+              4,
+              10,
+              5,
+              63,
+              7
+            ],
+            [
+              8,
+              14,
+              7,
+              3,
+              40
+            ]
+          ]
+        },
+        "realwaste": {
+          "samples": 618,
+          "loss": 2.2176698241804798,
+          "accuracy": 0.3786407766990291,
+          "macro_f1": 0.31829137924882606,
+          "weighted_f1": 0.37238773647573487,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.3225806451612903,
+              "recall": 0.32608695652173914,
+              "f1": 0.32432432432432434,
+              "support": 92
+            },
+            "glass": {
+              "precision": 0.16666666666666666,
+              "recall": 0.023809523809523808,
+              "f1": 0.041666666666666664,
+              "support": 84
+            },
+            "metal": {
+              "precision": 0.5403225806451613,
+              "recall": 0.4240506329113924,
+              "f1": 0.475177304964539,
+              "support": 158
+            },
+            "paper": {
+              "precision": 0.14893617021276595,
+              "recall": 0.28,
+              "f1": 0.19444444444444445,
+              "support": 100
+            },
+            "plastic": {
+              "precision": 0.5323383084577115,
+              "recall": 0.5815217391304348,
+              "f1": 0.5558441558441558,
+              "support": 184
+            }
+          },
+          "confusion_matrix": [
+            [
+              30,
+              2,
+              24,
+              24,
+              12
+            ],
+            [
+              10,
+              2,
+              8,
+              18,
+              46
+            ],
+            [
+              6,
+              0,
+              67,
+              61,
+              24
+            ],
+            [
+              37,
+              5,
+              18,
+              28,
+              12
+            ],
+            [
+              10,
+              3,
+              7,
+              57,
+              107
+            ]
+          ]
+        }
+      },
+      "full_checkpoint_bytes": 4910856,
+      "accuracy": {
+        "trashnet": {
+          "mean": 0.6695639240307042,
+          "sample_sd": 0.04204700580629431,
+          "ci95": [
+            0.6243430435891945,
+            0.7093264938084178
+          ]
+        },
+        "realwaste": {
+          "mean": 0.31621366877622875,
+          "sample_sd": 0.023462117372694474,
+          "ci95": [
+            0.28768362974219464,
+            0.34343078198676913
+          ]
+        }
+      }
+    },
+    "mobilenet_v3_large_pretrained-adapt-0": {
+      "key": "mobilenet_v3_large_pretrained-42-0",
+      "model": "mobilenet_v3_large_pretrained",
+      "seed": 42,
+      "run_id": "phase7-3b5023c534304003b22147a8350ef09a",
+      "checkpoint": "experiments/demo/mobilenet_v3_large_pretrained-adapt-0.pt",
+      "checkpoint_sha256": "6020612853846a05d5e98ed6792082a9ee3a9071544de9a407d49da8778b5f7b",
+      "config_sha256": "3aa2ae048d434d31c4e70e86f34bed38bbeb56252dd0b542269ee52ba7461390",
+      "validation": {
+        "trashnet": {
+          "samples": 359,
+          "loss": 0.1727744008834872,
+          "accuracy": 0.947075208913649,
+          "macro_f1": 0.9467851845950592,
+          "weighted_f1": 0.947059564002969,
+          "per_class": {
+            "cardboard": {
+              "precision": 1.0,
+              "recall": 0.9344262295081968,
+              "f1": 0.9661016949152542,
+              "support": 61
+            },
+            "glass": {
+              "precision": 0.9466666666666667,
+              "recall": 0.9466666666666667,
+              "f1": 0.9466666666666667,
+              "support": 75
+            },
+            "metal": {
+              "precision": 0.9821428571428571,
+              "recall": 0.8870967741935484,
+              "f1": 0.9322033898305084,
+              "support": 62
+            },
+            "paper": {
+              "precision": 0.9263157894736842,
+              "recall": 0.9887640449438202,
+              "f1": 0.9565217391304348,
+              "support": 89
+            },
+            "plastic": {
+              "precision": 0.9078947368421053,
+              "recall": 0.9583333333333334,
+              "f1": 0.9324324324324325,
+              "support": 72
+            }
+          },
+          "confusion_matrix": [
+            [
+              57,
+              0,
+              0,
+              3,
+              1
+            ],
+            [
+              0,
+              71,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              3,
+              55,
+              2,
+              2
+            ],
+            [
+              0,
+              0,
+              1,
+              88,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              2,
+              69
+            ]
+          ]
+        },
+        "realwaste": {
+          "samples": 618,
+          "loss": 1.482256020349978,
+          "accuracy": 0.598705501618123,
+          "macro_f1": 0.5687189831618071,
+          "weighted_f1": 0.5863809974498398,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.46153846153846156,
+              "recall": 0.32608695652173914,
+              "f1": 0.3821656050955414,
+              "support": 92
+            },
+            "glass": {
+              "precision": 0.7777777777777778,
+              "recall": 0.4166666666666667,
+              "f1": 0.5426356589147286,
+              "support": 84
+            },
+            "metal": {
+              "precision": 0.5419847328244275,
+              "recall": 0.8987341772151899,
+              "f1": 0.6761904761904762,
+              "support": 158
+            },
+            "paper": {
+              "precision": 0.7160493827160493,
+              "recall": 0.58,
+              "f1": 0.6408839779005525,
+              "support": 100
+            },
+            "plastic": {
+              "precision": 0.6363636363636364,
+              "recall": 0.5706521739130435,
+              "f1": 0.6017191977077364,
+              "support": 184
+            }
+          },
+          "confusion_matrix": [
+            [
+              30,
+              0,
+              29,
+              16,
+              17
+            ],
+            [
+              7,
+              35,
+              11,
+              4,
+              27
+            ],
+            [
+              5,
+              3,
+              142,
+              2,
+              6
+            ],
+            [
+              14,
+              0,
+              18,
+              58,
+              10
+            ],
+            [
+              9,
+              7,
+              62,
+              1,
+              105
+            ]
+          ]
+        }
+      },
+      "full_checkpoint_bytes": 51036849,
+      "accuracy": {
+        "trashnet": {
+          "mean": 0.9436011339521141,
+          "sample_sd": 0.0038970162596403627,
+          "ci95": [
+            0.9234181209638322,
+            0.9629949744380025
+          ]
+        },
+        "realwaste": {
+          "mean": 0.5487340795865658,
+          "sample_sd": 0.02313287660514674,
+          "ci95": [
+            0.5129707368275201,
+            0.5815015708178469
+          ]
+        }
+      }
+    },
+    "mobilenet_v3_large_pretrained-adapt-0.1": {
+      "key": "mobilenet_v3_large_pretrained-42-0.1",
+      "model": "mobilenet_v3_large_pretrained",
+      "seed": 42,
+      "run_id": "phase7-5377952b919b445cb092113d8dab4e0d",
+      "checkpoint": "experiments/demo/mobilenet_v3_large_pretrained-adapt-0.1.pt",
+      "checkpoint_sha256": "4cd079444aaa0f936b699408f2d63c85ce886e1df4d1df6d093db88958053721",
+      "config_sha256": "7b663c34996a7a1d670e0e9f8e31946269f11e3c8c716308003d94e717ef8dcd",
+      "validation": {
+        "trashnet": {
+          "samples": 359,
+          "loss": 0.18079472916339548,
+          "accuracy": 0.9387186629526463,
+          "macro_f1": 0.9383337053214135,
+          "weighted_f1": 0.9388551607973797,
+          "per_class": {
+            "cardboard": {
+              "precision": 1.0,
+              "recall": 0.9180327868852459,
+              "f1": 0.9572649572649573,
+              "support": 61
+            },
+            "glass": {
+              "precision": 0.922077922077922,
+              "recall": 0.9466666666666667,
+              "f1": 0.9342105263157895,
+              "support": 75
+            },
+            "metal": {
+              "precision": 0.9344262295081968,
+              "recall": 0.9193548387096774,
+              "f1": 0.926829268292683,
+              "support": 62
+            },
+            "paper": {
+              "precision": 0.945054945054945,
+              "recall": 0.9662921348314607,
+              "f1": 0.9555555555555556,
+              "support": 89
+            },
+            "plastic": {
+              "precision": 0.9054054054054054,
+              "recall": 0.9305555555555556,
+              "f1": 0.9178082191780822,
+              "support": 72
+            }
+          },
+          "confusion_matrix": [
+            [
+              56,
+              0,
+              1,
+              3,
+              1
+            ],
+            [
+              0,
+              71,
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              3,
+              57,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              2,
+              86,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              2,
+              67
+            ]
+          ]
+        },
+        "realwaste": {
+          "samples": 618,
+          "loss": 0.7896626095941537,
+          "accuracy": 0.7718446601941747,
+          "macro_f1": 0.7643729139812733,
+          "weighted_f1": 0.7717774078300698,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.6728971962616822,
+              "recall": 0.782608695652174,
+              "f1": 0.7236180904522613,
+              "support": 92
+            },
+            "glass": {
+              "precision": 0.8243243243243243,
+              "recall": 0.7261904761904762,
+              "f1": 0.7721518987341772,
+              "support": 84
+            },
+            "metal": {
+              "precision": 0.6952380952380952,
+              "recall": 0.9240506329113924,
+              "f1": 0.7934782608695652,
+              "support": 158
+            },
+            "paper": {
+              "precision": 0.8170731707317073,
+              "recall": 0.67,
+              "f1": 0.7362637362637363,
+              "support": 100
+            },
+            "plastic": {
+              "precision": 0.903448275862069,
+              "recall": 0.7119565217391305,
+              "f1": 0.7963525835866262,
+              "support": 184
+            }
+          },
+          "confusion_matrix": [
+            [
+              72,
+              0,
+              6,
+              12,
+              2
+            ],
+            [
+              1,
+              61,
+              14,
+              0,
+              8
+            ],
+            [
+              4,
+              3,
+              146,
+              2,
+              3
+            ],
+            [
+              24,
+              1,
+              7,
+              67,
+              1
+            ],
+            [
+              6,
+              9,
+              37,
+              1,
+              131
+            ]
+          ]
+        }
+      },
+      "full_checkpoint_bytes": 51010353,
+      "accuracy": {
+        "trashnet": {
+          "mean": 0.9396463257919546,
+          "sample_sd": 0.007055996079365561,
+          "ci95": [
+            0.9172535138761913,
+            0.9598119771754311
+          ]
+        },
+        "realwaste": {
+          "mean": 0.7359446702760447,
+          "sample_sd": 0.02488130551337333,
+          "ci95": [
+            0.7038978064544653,
+            0.7657484843637236
+          ]
+        }
+      }
+    },
+    "mobilenet_v3_large_pretrained-adapt-0.25": {
+      "key": "mobilenet_v3_large_pretrained-42-0.25",
+      "model": "mobilenet_v3_large_pretrained",
+      "seed": 42,
+      "run_id": "phase7-4cdb89278a894afe900005762be56127",
+      "checkpoint": "experiments\\phase7\\phase7-4cdb89278a894afe900005762be56127\\best-epoch-003.pt",
+      "checkpoint_sha256": "cb4e357b4b39e804644be87bda5f641d57a06d8204d5f73f7b48b27b0ed7f911",
+      "config_sha256": "f4823948378485eeb3520193ac10dff8ad61e866b6e08357b6cc385739323ae2",
+      "validation": {
+        "trashnet": {
+          "samples": 359,
+          "loss": 0.18494221891768142,
+          "accuracy": 0.9387186629526463,
+          "macro_f1": 0.9379763185286775,
+          "weighted_f1": 0.9388832853706192,
+          "per_class": {
+            "cardboard": {
+              "precision": 1.0,
+              "recall": 0.9180327868852459,
+              "f1": 0.9572649572649573,
+              "support": 61
+            },
+            "glass": {
+              "precision": 0.8674698795180723,
+              "recall": 0.96,
+              "f1": 0.9113924050632911,
+              "support": 75
+            },
+            "metal": {
+              "precision": 0.9491525423728814,
+              "recall": 0.9032258064516129,
+              "f1": 0.9256198347107438,
+              "support": 62
+            },
+            "paper": {
+              "precision": 0.946236559139785,
+              "recall": 0.9887640449438202,
+              "f1": 0.967032967032967,
+              "support": 89
+            },
+            "plastic": {
+              "precision": 0.9558823529411765,
+              "recall": 0.9027777777777778,
+              "f1": 0.9285714285714286,
+              "support": 72
+            }
+          },
+          "confusion_matrix": [
+            [
+              56,
+              0,
+              1,
+              3,
+              1
+            ],
+            [
+              0,
+              72,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              5,
+              56,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              2,
+              65
+            ]
+          ]
+        },
+        "realwaste": {
+          "samples": 618,
+          "loss": 0.6022630086030003,
+          "accuracy": 0.8171521035598706,
+          "macro_f1": 0.8092810227268744,
+          "weighted_f1": 0.8167268133374912,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.7666666666666667,
+              "recall": 0.75,
+              "f1": 0.7582417582417582,
+              "support": 92
+            },
+            "glass": {
+              "precision": 0.8375,
+              "recall": 0.7976190476190477,
+              "f1": 0.8170731707317073,
+              "support": 84
+            },
+            "metal": {
+              "precision": 0.7487179487179487,
+              "recall": 0.9240506329113924,
+              "f1": 0.8271954674220963,
+              "support": 158
+            },
+            "paper": {
+              "precision": 0.8888888888888888,
+              "recall": 0.72,
+              "f1": 0.7955801104972375,
+              "support": 100
+            },
+            "plastic": {
+              "precision": 0.877906976744186,
+              "recall": 0.8206521739130435,
+              "f1": 0.848314606741573,
+              "support": 184
+            }
+          },
+          "confusion_matrix": [
+            [
+              69,
+              0,
+              8,
+              8,
+              7
+            ],
+            [
+              1,
+              67,
+              9,
+              0,
+              7
+            ],
+            [
+              1,
+              4,
+              146,
+              1,
+              6
+            ],
+            [
+              14,
+              1,
+              12,
+              72,
+              1
+            ],
+            [
+              5,
+              8,
+              20,
+              0,
+              151
+            ]
+          ]
+        }
+      },
+      "full_checkpoint_bytes": 51030961,
+      "accuracy": {
+        "trashnet": {
+          "mean": 0.9429031171141334,
+          "sample_sd": 0.006665437685988645,
+          "ci95": [
+            0.9227009132416502,
+            0.9615002245548836
+          ]
+        },
+        "realwaste": {
+          "mean": 0.7740576739349262,
+          "sample_sd": 0.030697368857908233,
+          "ci95": [
+            0.7446544194802839,
+            0.8036290138113498
+          ]
+        }
+      }
+    },
+    "mobilenet_v3_large_pretrained-adapt-0.5": {
+      "key": "mobilenet_v3_large_pretrained-42-0.5",
+      "model": "mobilenet_v3_large_pretrained",
+      "seed": 42,
+      "run_id": "phase7-7740dd219a464469aecfbe2e2187db38",
+      "checkpoint": "experiments/demo/mobilenet_v3_large_pretrained-adapt-0.5.pt",
+      "checkpoint_sha256": "d357a87fc32c60de4a7986bf3fbce90ea9bdd75eaed6f805b0438b7db872a567",
+      "config_sha256": "a8c89b79def212fab0cd6b4c2b4b749ce8d6987373c025e816700b55d7a3813c",
+      "validation": {
+        "trashnet": {
+          "samples": 359,
+          "loss": 0.19001815843747405,
+          "accuracy": 0.9387186629526463,
+          "macro_f1": 0.9380661755304527,
+          "weighted_f1": 0.9387510428800893,
+          "per_class": {
+            "cardboard": {
+              "precision": 1.0,
+              "recall": 0.9180327868852459,
+              "f1": 0.9572649572649573,
+              "support": 61
+            },
+            "glass": {
+              "precision": 0.8961038961038961,
+              "recall": 0.92,
+              "f1": 0.9078947368421053,
+              "support": 75
+            },
+            "metal": {
+              "precision": 0.9661016949152542,
+              "recall": 0.9193548387096774,
+              "f1": 0.9421487603305785,
+              "support": 62
+            },
+            "paper": {
+              "precision": 0.9468085106382979,
+              "recall": 1.0,
+              "f1": 0.9726775956284153,
+              "support": 89
+            },
+            "plastic": {
+              "precision": 0.9041095890410958,
+              "recall": 0.9166666666666666,
+              "f1": 0.9103448275862069,
+              "support": 72
+            }
+          },
+          "confusion_matrix": [
+            [
+              56,
+              0,
+              1,
+              3,
+              1
+            ],
+            [
+              0,
+              69,
+              1,
+              0,
+              5
+            ],
+            [
+              0,
+              4,
+              57,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              89,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              2,
+              66
+            ]
+          ]
+        },
+        "realwaste": {
+          "samples": 618,
+          "loss": 0.5277598963200467,
+          "accuracy": 0.8155339805825242,
+          "macro_f1": 0.8070748719955926,
+          "weighted_f1": 0.8139179951083827,
+          "per_class": {
+            "cardboard": {
+              "precision": 0.8591549295774648,
+              "recall": 0.6630434782608695,
+              "f1": 0.7484662576687117,
+              "support": 92
+            },
+            "glass": {
+              "precision": 0.8311688311688312,
+              "recall": 0.7619047619047619,
+              "f1": 0.7950310559006211,
+              "support": 84
+            },
+            "metal": {
+              "precision": 0.7790055248618785,
+              "recall": 0.8924050632911392,
+              "f1": 0.831858407079646,
+              "support": 158
+            },
+            "paper": {
+              "precision": 0.8155339805825242,
+              "recall": 0.84,
+              "f1": 0.8275862068965517,
+              "support": 100
+            },
+            "plastic": {
+              "precision": 0.8279569892473119,
+              "recall": 0.8369565217391305,
+              "f1": 0.8324324324324325,
+              "support": 184
+            }
+          },
+          "confusion_matrix": [
+            [
+              61,
+              0,
+              6,
+              16,
+              9
+            ],
+            [
+              1,
+              64,
+              8,
+              0,
+              11
+            ],
+            [
+              0,
+              4,
+              141,
+              3,
+              10
+            ],
+            [
+              7,
+              1,
+              6,
+              84,
+              2
+            ],
+            [
+              2,
+              8,
+              20,
+              0,
+              154
+            ]
+          ]
+        }
+      },
+      "full_checkpoint_bytes": 51058033,
+      "accuracy": {
+        "trashnet": {
+          "mean": 0.9406888990317629,
+          "sample_sd": 0.002273963767668189,
+          "ci95": [
+            0.9193294297891598,
+            0.9598725207839232
+          ]
+        },
+        "realwaste": {
+          "mean": 0.7732741331966227,
+          "sample_sd": 0.03137935105247125,
+          "ci95": [
+            0.7439223808989107,
+            0.8012359453213681
+          ]
+        }
+      }
+    }
+  }
+}

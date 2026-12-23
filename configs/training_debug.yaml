@@ -1,0 +1,23 @@
+name: wastecnn-p0-debug
+category: debugging
+model: waste_cnn
+initialization: random
+preprocessing: [P0]
+loss: cross_entropy
+seed: 42
+device: cpu
+amp: false
+batch_size: 32
+workers: 0
+train: {domain: trashnet, samples_per_class: 2}
+validation:
+  trashnet: {samples_per_class: 1}
+  realwaste: {samples_per_class: 1}
+monitor: trashnet
+augment: false
+schedule:
+  - {mode: full, epochs: 3, backbone_lr: 0.001, classifier_lr: 0.001}
+scheduler: {kind: step, step_size: 1, gamma: 0.5}
+patience: 5
+weight_decay: 0.0001
+strict_determinism: true

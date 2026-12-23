@@ -1,0 +1,12 @@
+batch_size: 1
+primary:
+  device: cpu
+  threads: 4
+  p95_ms_max: 100
+secondary:
+  device: cpu
+  threads: 1
+  p95_ms_max: 50
+warmup_iterations: 50
+measured_iterations: 300
+repeats: 3

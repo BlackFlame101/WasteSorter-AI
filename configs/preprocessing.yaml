@@ -1,0 +1,29 @@
+image_size: 224
+padding: [124, 116, 104]
+mean: [0.485, 0.456, 0.406]
+std: [0.229, 0.224, 0.225]
+batch_size: 32
+workers: 0
+seed: 42
+geometry:
+  rotation: 15
+  flip_probability: 0.5
+  crop_min_side: 0.85
+color:
+  brightness: 0.20
+  contrast: 0.20
+  saturation: 0.15
+erasing:
+  probability: 0.25
+  area: [0.02, 0.10]
+  aspect: [0.5, 2.0]
+clahe:
+  clip_limit: 2.0
+  tile_grid: [8, 8]
+variants:
+  P0: {resize: direct}
+  P1: {resize: letterbox}
+  P2: {parents: [P0, P1], operation: geometry}
+  P3: {parents: [P2], operation: color}
+  P4: {parents: [P3], operation: erasing}
+  P5: {parents: [P0, P1, P2, P3, P4], operation: clahe}

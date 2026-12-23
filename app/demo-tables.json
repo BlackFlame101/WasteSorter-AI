@@ -1,0 +1,867 @@
+{
+  "tables": {
+    "splits": [
+      {
+        "Dataset": "realwaste",
+        "Split": "adaptation",
+        "Images": 1547
+      },
+      {
+        "Dataset": "realwaste",
+        "Split": "test",
+        "Images": 927
+      },
+      {
+        "Dataset": "realwaste",
+        "Split": "unknown_test",
+        "Images": 1162
+      },
+      {
+        "Dataset": "realwaste",
+        "Split": "unknown_validation",
+        "Images": 498
+      },
+      {
+        "Dataset": "realwaste",
+        "Split": "validation",
+        "Images": 618
+      },
+      {
+        "Dataset": "trashnet",
+        "Split": "test",
+        "Images": 357
+      },
+      {
+        "Dataset": "trashnet",
+        "Split": "train",
+        "Images": 1668
+      },
+      {
+        "Dataset": "trashnet",
+        "Split": "unknown_test",
+        "Images": 96
+      },
+      {
+        "Dataset": "trashnet",
+        "Split": "unknown_validation",
+        "Images": 41
+      },
+      {
+        "Dataset": "trashnet",
+        "Split": "validation",
+        "Images": 359
+      }
+    ],
+    "distribution": [
+      {
+        "Dataset": "realwaste",
+        "Material": "Cardboard",
+        "Images": 461
+      },
+      {
+        "Dataset": "realwaste",
+        "Material": "Glass",
+        "Images": 420
+      },
+      {
+        "Dataset": "realwaste",
+        "Material": "Metal",
+        "Images": 790
+      },
+      {
+        "Dataset": "realwaste",
+        "Material": "Paper",
+        "Images": 500
+      },
+      {
+        "Dataset": "realwaste",
+        "Material": "Plastic",
+        "Images": 921
+      },
+      {
+        "Dataset": "trashnet",
+        "Material": "Cardboard",
+        "Images": 403
+      },
+      {
+        "Dataset": "trashnet",
+        "Material": "Glass",
+        "Images": 498
+      },
+      {
+        "Dataset": "trashnet",
+        "Material": "Metal",
+        "Images": 409
+      },
+      {
+        "Dataset": "trashnet",
+        "Material": "Paper",
+        "Images": 594
+      },
+      {
+        "Dataset": "trashnet",
+        "Material": "Plastic",
+        "Images": 480
+      }
+    ],
+    "preprocessing": [
+      {
+        "Variant": "P0",
+        "Validation mean macro F1": 0.6963630595084748
+      },
+      {
+        "Variant": "P1",
+        "Validation mean macro F1": 0.7047055592447924
+      },
+      {
+        "Variant": "P2",
+        "Validation mean macro F1": 0.7163596417675193
+      },
+      {
+        "Variant": "P3",
+        "Validation mean macro F1": 0.7157594622431818
+      },
+      {
+        "Variant": "P4",
+        "Validation mean macro F1": 0.7141836444737959
+      },
+      {
+        "Variant": "P5",
+        "Validation mean macro F1": 0.7058520198501528
+      }
+    ],
+    "loss": [
+      {
+        "Loss": "L0",
+        "Validation mean macro F1": 0.7163596417675193
+      },
+      {
+        "Loss": "L1",
+        "Validation mean macro F1": 0.7085990365638679
+      },
+      {
+        "Loss": "L2",
+        "Validation mean macro F1": 0.7024229372480636
+      }
+    ],
+    "original": [
+      {
+        "Dataset": "trashnet",
+        "Architecture": "waste_cnn",
+        "Condition": "original",
+        "Macro F1": 0.7133003201339952,
+        "Seed SD": 0.04373072328084106,
+        "95% CI low": 0.6737229893295038,
+        "95% CI high": 0.7483345413659015
+      },
+      {
+        "Dataset": "trashnet",
+        "Architecture": "mobilenet_v3_small_pretrained",
+        "Condition": "original",
+        "Macro F1": 0.920876979898134,
+        "Seed SD": 0.0078009795780045275,
+        "95% CI low": 0.8984663612269725,
+        "95% CI high": 0.9426739364619758
+      },
+      {
+        "Dataset": "trashnet",
+        "Architecture": "mobilenet_v3_large_pretrained",
+        "Condition": "original",
+        "Macro F1": 0.936599770352923,
+        "Seed SD": 0.01646763752679402,
+        "95% CI low": 0.9155951679500677,
+        "95% CI high": 0.9561387806271833
+      },
+      {
+        "Dataset": "trashnet",
+        "Architecture": "efficientnet_b0_pretrained",
+        "Condition": "original",
+        "Macro F1": 0.95148949833593,
+        "Seed SD": 0.006976036217860444,
+        "95% CI low": 0.9331373740417855,
+        "95% CI high": 0.968591043296275
+      },
+      {
+        "Dataset": "trashnet",
+        "Architecture": "mobilenet_v3_small_scratch",
+        "Condition": "original",
+        "Macro F1": 0.06835673121130796,
+        "Seed SD": 0.0013296828507644441,
+        "95% CI low": 0.06074566260612773,
+        "95% CI high": 0.07577550903352358
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "waste_cnn",
+        "Condition": "original",
+        "Macro F1": 0.2301643461871504,
+        "Seed SD": 0.05158060877760955,
+        "95% CI low": 0.20618295205778667,
+        "95% CI high": 0.252560297275833
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "mobilenet_v3_small_pretrained",
+        "Condition": "original",
+        "Macro F1": 0.5129710096189161,
+        "Seed SD": 0.018334198206604018,
+        "95% CI low": 0.47339999958165424,
+        "95% CI high": 0.5484327544002852
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "mobilenet_v3_large_pretrained",
+        "Condition": "original",
+        "Macro F1": 0.5602888065325092,
+        "Seed SD": 0.03209329816734111,
+        "95% CI low": 0.5229193961849644,
+        "95% CI high": 0.5941043403020292
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "efficientnet_b0_pretrained",
+        "Condition": "original",
+        "Macro F1": 0.5361559590510531,
+        "Seed SD": 0.037991531692018556,
+        "95% CI low": 0.49915462430545904,
+        "95% CI high": 0.5671923089508711
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "mobilenet_v3_small_scratch",
+        "Condition": "original",
+        "Macro F1": 0.062499023097526835,
+        "Seed SD": 0.02534990631392947,
+        "95% CI low": 0.056722941701528855,
+        "95% CI high": 0.0679836666613574
+      }
+    ],
+    "adaptation": [
+      {
+        "Dataset": "trashnet",
+        "Architecture": "waste_cnn",
+        "Condition": "original",
+        "Macro F1": 0.7133003201339952,
+        "Seed SD": 0.04373072328084106,
+        "95% CI low": 0.6737229893295038,
+        "95% CI high": 0.7483345413659015
+      },
+      {
+        "Dataset": "trashnet",
+        "Architecture": "waste_cnn",
+        "Condition": "0",
+        "Macro F1": 0.7515897140667039,
+        "Seed SD": 0.03983134561288883,
+        "95% CI low": 0.7101149491124727,
+        "95% CI high": 0.7884714695303996
+      },
+      {
+        "Dataset": "trashnet",
+        "Architecture": "waste_cnn",
+        "Condition": "0.1",
+        "Macro F1": 0.6780773205903602,
+        "Seed SD": 0.03208210300484558,
+        "95% CI low": 0.6314345443327919,
+        "95% CI high": 0.7183581863962701
+      },
+      {
+        "Dataset": "trashnet",
+        "Architecture": "waste_cnn",
+        "Condition": "0.25",
+        "Macro F1": 0.6680760762865071,
+        "Seed SD": 0.02950712241365679,
+        "95% CI low": 0.6223022774721478,
+        "95% CI high": 0.708982435162141
+      },
+      {
+        "Dataset": "trashnet",
+        "Architecture": "waste_cnn",
+        "Condition": "0.5",
+        "Macro F1": 0.6695639240307042,
+        "Seed SD": 0.04204700580629431,
+        "95% CI low": 0.6243430435891945,
+        "95% CI high": 0.7093264938084178
+      },
+      {
+        "Dataset": "trashnet",
+        "Architecture": "mobilenet_v3_large_pretrained",
+        "Condition": "original",
+        "Macro F1": 0.936599770352923,
+        "Seed SD": 0.01646763752679402,
+        "95% CI low": 0.9155951679500677,
+        "95% CI high": 0.9561387806271833
+      },
+      {
+        "Dataset": "trashnet",
+        "Architecture": "mobilenet_v3_large_pretrained",
+        "Condition": "0",
+        "Macro F1": 0.9436011339521141,
+        "Seed SD": 0.0038970162596403627,
+        "95% CI low": 0.9234181209638322,
+        "95% CI high": 0.9629949744380025
+      },
+      {
+        "Dataset": "trashnet",
+        "Architecture": "mobilenet_v3_large_pretrained",
+        "Condition": "0.1",
+        "Macro F1": 0.9396463257919546,
+        "Seed SD": 0.007055996079365561,
+        "95% CI low": 0.9172535138761913,
+        "95% CI high": 0.9598119771754311
+      },
+      {
+        "Dataset": "trashnet",
+        "Architecture": "mobilenet_v3_large_pretrained",
+        "Condition": "0.25",
+        "Macro F1": 0.9429031171141334,
+        "Seed SD": 0.006665437685988645,
+        "95% CI low": 0.9227009132416502,
+        "95% CI high": 0.9615002245548836
+      },
+      {
+        "Dataset": "trashnet",
+        "Architecture": "mobilenet_v3_large_pretrained",
+        "Condition": "0.5",
+        "Macro F1": 0.9406888990317629,
+        "Seed SD": 0.002273963767668189,
+        "95% CI low": 0.9193294297891598,
+        "95% CI high": 0.9598725207839232
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "waste_cnn",
+        "Condition": "original",
+        "Macro F1": 0.2301643461871504,
+        "Seed SD": 0.05158060877760955,
+        "95% CI low": 0.20618295205778667,
+        "95% CI high": 0.252560297275833
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "waste_cnn",
+        "Condition": "0",
+        "Macro F1": 0.212376538618977,
+        "Seed SD": 0.03028412792555749,
+        "95% CI low": 0.18764282002127183,
+        "95% CI high": 0.23529930183863562
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "waste_cnn",
+        "Condition": "0.1",
+        "Macro F1": 0.30876741081872416,
+        "Seed SD": 0.031133147380911854,
+        "95% CI low": 0.28095673639029584,
+        "95% CI high": 0.33638834619225566
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "waste_cnn",
+        "Condition": "0.25",
+        "Macro F1": 0.3146367866062547,
+        "Seed SD": 0.03338913276834496,
+        "95% CI low": 0.2869746869609805,
+        "95% CI high": 0.3412164827845868
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "waste_cnn",
+        "Condition": "0.5",
+        "Macro F1": 0.31621366877622875,
+        "Seed SD": 0.023462117372694474,
+        "95% CI low": 0.28768362974219464,
+        "95% CI high": 0.34343078198676913
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "mobilenet_v3_large_pretrained",
+        "Condition": "original",
+        "Macro F1": 0.5602888065325092,
+        "Seed SD": 0.03209329816734111,
+        "95% CI low": 0.5229193961849644,
+        "95% CI high": 0.5941043403020292
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "mobilenet_v3_large_pretrained",
+        "Condition": "0",
+        "Macro F1": 0.5487340795865658,
+        "Seed SD": 0.02313287660514674,
+        "95% CI low": 0.5129707368275201,
+        "95% CI high": 0.5815015708178469
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "mobilenet_v3_large_pretrained",
+        "Condition": "0.1",
+        "Macro F1": 0.7359446702760447,
+        "Seed SD": 0.02488130551337333,
+        "95% CI low": 0.7038978064544653,
+        "95% CI high": 0.7657484843637236
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "mobilenet_v3_large_pretrained",
+        "Condition": "0.25",
+        "Macro F1": 0.7740576739349262,
+        "Seed SD": 0.030697368857908233,
+        "95% CI low": 0.7446544194802839,
+        "95% CI high": 0.8036290138113498
+      },
+      {
+        "Dataset": "realwaste",
+        "Architecture": "mobilenet_v3_large_pretrained",
+        "Condition": "0.5",
+        "Macro F1": 0.7732741331966227,
+        "Seed SD": 0.03137935105247125,
+        "95% CI low": 0.7439223808989107,
+        "95% CI high": 0.8012359453213681
+      }
+    ],
+    "benchmark": [
+      {
+        "Configuration": "WasteCNN, original",
+        "CPU four-thread p95 ms": 38.701769999999996,
+        "CPU one-thread p95 ms": 72.35566,
+        "CUDA p95 ms": 15.788489999999998,
+        "Weights MiB": 1.5005693435668945
+      },
+      {
+        "Configuration": "MobileNetV3-Small pretrained, original",
+        "CPU four-thread p95 ms": 25.63726,
+        "CPU one-thread p95 ms": 22.17209,
+        "CUDA p95 ms": 23.48309,
+        "Weights MiB": 5.937094688415527
+      },
+      {
+        "Configuration": "MobileNetV3-Large pretrained, original",
+        "CPU four-thread p95 ms": 36.63868,
+        "CPU one-thread p95 ms": 36.97734499999999,
+        "CUDA p95 ms": 24.708519999999996,
+        "Weights MiB": 16.249526023864746
+      },
+      {
+        "Configuration": "EfficientNet-B0 pretrained, original",
+        "CPU four-thread p95 ms": 51.24154,
+        "CPU one-thread p95 ms": 70.018525,
+        "CUDA p95 ms": 29.158524999999997,
+        "Weights MiB": 15.596663475036621
+      },
+      {
+        "Configuration": "MobileNetV3-Small scratch, original",
+        "CPU four-thread p95 ms": 25.553455,
+        "CPU one-thread p95 ms": 22.162909999999997,
+        "CUDA p95 ms": 22.941724999999995,
+        "Weights MiB": 5.937094688415527
+      },
+      {
+        "Configuration": "WasteCNN, control",
+        "CPU four-thread p95 ms": 37.636945000000004,
+        "CPU one-thread p95 ms": 70.58876,
+        "CUDA p95 ms": 15.47064,
+        "Weights MiB": 1.5005693435668945
+      },
+      {
+        "Configuration": "WasteCNN, 10%",
+        "CPU four-thread p95 ms": 37.900110000000005,
+        "CPU one-thread p95 ms": 76.8716,
+        "CUDA p95 ms": 17.104595,
+        "Weights MiB": 1.5005693435668945
+      },
+      {
+        "Configuration": "WasteCNN, 25%",
+        "CPU four-thread p95 ms": 37.481775,
+        "CPU one-thread p95 ms": 74.234355,
+        "CUDA p95 ms": 8.680854999999998,
+        "Weights MiB": 1.5005693435668945
+      },
+      {
+        "Configuration": "WasteCNN, 50%",
+        "CPU four-thread p95 ms": 23.985735,
+        "CPU one-thread p95 ms": 48.806295,
+        "CUDA p95 ms": 7.662325,
+        "Weights MiB": 1.5005693435668945
+      },
+      {
+        "Configuration": "MobileNetV3-Large pretrained, control",
+        "CPU four-thread p95 ms": 23.414555,
+        "CPU one-thread p95 ms": 25.756119999999996,
+        "CUDA p95 ms": 16.480275,
+        "Weights MiB": 16.249526023864746
+      },
+      {
+        "Configuration": "MobileNetV3-Large pretrained, 10%",
+        "CPU four-thread p95 ms": 23.193305000000002,
+        "CPU one-thread p95 ms": 24.901799999999998,
+        "CUDA p95 ms": 15.546634999999998,
+        "Weights MiB": 16.249526023864746
+      },
+      {
+        "Configuration": "MobileNetV3-Large pretrained, 25%",
+        "CPU four-thread p95 ms": 23.281929999999996,
+        "CPU one-thread p95 ms": 28.961899999999954,
+        "CUDA p95 ms": 17.917744999999996,
+        "Weights MiB": 16.249526023864746
+      },
+      {
+        "Configuration": "MobileNetV3-Large pretrained, 50%",
+        "CPU four-thread p95 ms": 25.359845,
+        "CPU one-thread p95 ms": 29.45118499999999,
+        "CUDA p95 ms": 17.826545,
+        "Weights MiB": 16.249526023864746
+      }
+    ],
+    "calibration": [
+      {
+        "Checkpoint": "waste_cnn",
+        "Fit": "C0",
+        "Dataset": "trashnet",
+        "nll": 0.7054043446227509,
+        "ece": 0.05983294874512718,
+        "brier": 0.35386487769295955,
+        "correct_retention": 0.9446494464944649,
+        "unknown_rejection": 0.4146341463414634
+      },
+      {
+        "Checkpoint": "waste_cnn",
+        "Fit": "C0",
+        "Dataset": "realwaste",
+        "nll": 5.5208729348449195,
+        "ece": 0.5628904945738493,
+        "brier": 1.2307867728269355,
+        "correct_retention": 0.9576719576719577,
+        "unknown_rejection": 0.006024096385542169
+      },
+      {
+        "Checkpoint": "waste_cnn",
+        "Fit": "C1",
+        "Dataset": "trashnet",
+        "nll": 0.6901272460377275,
+        "ece": 0.0515732888889844,
+        "brier": 0.352408340169612,
+        "correct_retention": 0.940959409594096,
+        "unknown_rejection": 0.4634146341463415
+      },
+      {
+        "Checkpoint": "waste_cnn",
+        "Fit": "C1",
+        "Dataset": "realwaste",
+        "nll": 4.5002508012436,
+        "ece": 0.5310527061181547,
+        "brier": 1.1935347096322289,
+        "correct_retention": 0.9629629629629629,
+        "unknown_rejection": 0.006024096385542169
+      },
+      {
+        "Checkpoint": "waste_cnn",
+        "Fit": "C2",
+        "Dataset": "trashnet",
+        "nll": 1.4694576296633666,
+        "ece": 0.5201360900421993,
+        "brier": 0.7410489634652024,
+        "correct_retention": 0.9446494464944649,
+        "unknown_rejection": 0.43902439024390244
+      },
+      {
+        "Checkpoint": "waste_cnn",
+        "Fit": "C2",
+        "Dataset": "realwaste",
+        "nll": 1.5932784998686953,
+        "ece": 0.0569208391902902,
+        "brier": 0.7928193391331864,
+        "correct_retention": 0.9576719576719577,
+        "unknown_rejection": 0.002008032128514056
+      },
+      {
+        "Checkpoint": "deployment",
+        "Fit": "C0",
+        "Dataset": "trashnet",
+        "nll": 0.18529911953841172,
+        "ece": 0.024832943355804698,
+        "brier": 0.0980792248790909,
+        "correct_retention": 0.9821428571428571,
+        "unknown_rejection": 0.2682926829268293
+      },
+      {
+        "Checkpoint": "deployment",
+        "Fit": "C0",
+        "Dataset": "realwaste",
+        "nll": 0.6027092507652634,
+        "ece": 0.06693435472385012,
+        "brier": 0.295427413057289,
+        "correct_retention": 0.9288537549407114,
+        "unknown_rejection": 0.21485943775100402
+      },
+      {
+        "Checkpoint": "deployment",
+        "Fit": "C1",
+        "Dataset": "trashnet",
+        "nll": 0.18235192505809428,
+        "ece": 0.019940064145994054,
+        "brier": 0.09682513922753747,
+        "correct_retention": 0.9821428571428571,
+        "unknown_rejection": 0.2682926829268293
+      },
+      {
+        "Checkpoint": "deployment",
+        "Fit": "C1",
+        "Dataset": "realwaste",
+        "nll": 0.5822107033433694,
+        "ece": 0.05752650419292327,
+        "brier": 0.2935109631155197,
+        "correct_retention": 0.9288537549407114,
+        "unknown_rejection": 0.21686746987951808
+      },
+      {
+        "Checkpoint": "deployment",
+        "Fit": "C2",
+        "Dataset": "trashnet",
+        "nll": 0.18570095742489484,
+        "ece": 0.031284731410672076,
+        "brier": 0.09679791561906208,
+        "correct_retention": 0.9880952380952381,
+        "unknown_rejection": 0.2926829268292683
+      },
+      {
+        "Checkpoint": "deployment",
+        "Fit": "C2",
+        "Dataset": "realwaste",
+        "nll": 0.5752838414531576,
+        "ece": 0.060077649489961395,
+        "brier": 0.2939678004081465,
+        "correct_retention": 0.924901185770751,
+        "unknown_rejection": 0.2429718875502008
+      }
+    ],
+    "public": [
+      {
+        "Dataset": "trashnet",
+        "Configuration": "waste_cnn",
+        "Macro F1": 0.7145860819105042,
+        "Seed SD": 0.061926393634814426,
+        "95% CI low": 0.6742185963789664,
+        "95% CI high": 0.7503216254399058
+      },
+      {
+        "Dataset": "trashnet",
+        "Configuration": "mobilenet_v3_small_pretrained",
+        "Macro F1": 0.8804999954482713,
+        "Seed SD": 0.022408360252671324,
+        "95% CI low": 0.8502514495276212,
+        "95% CI high": 0.9081838553747473
+      },
+      {
+        "Dataset": "trashnet",
+        "Configuration": "mobilenet_v3_large_pretrained",
+        "Macro F1": 0.9336846857237405,
+        "Seed SD": 0.01367988164049382,
+        "95% CI low": 0.9114486321851321,
+        "95% CI high": 0.9521314087427457
+      },
+      {
+        "Dataset": "trashnet",
+        "Configuration": "efficientnet_b0_pretrained",
+        "Macro F1": 0.9490020780258543,
+        "Seed SD": 0.012881321877986282,
+        "95% CI low": 0.9293747411295572,
+        "95% CI high": 0.9651616428178806
+      },
+      {
+        "Dataset": "trashnet",
+        "Configuration": "mobilenet_v3_small_scratch",
+        "Macro F1": 0.06867391867391869,
+        "Seed SD": 0.001334589783091794,
+        "95% CI low": 0.06080376432263684,
+        "95% CI high": 0.07596996146292542
+      },
+      {
+        "Dataset": "trashnet",
+        "Configuration": "waste_cnn-0",
+        "Macro F1": 0.7618168163586868,
+        "Seed SD": 0.02477850735763713,
+        "95% CI low": 0.7210711076407397,
+        "95% CI high": 0.8002227089798208
+      },
+      {
+        "Dataset": "trashnet",
+        "Configuration": "waste_cnn-0.1",
+        "Macro F1": 0.6681516304680483,
+        "Seed SD": 0.03782937719494805,
+        "95% CI low": 0.6263420240100259,
+        "95% CI high": 0.7057173612938129
+      },
+      {
+        "Dataset": "trashnet",
+        "Configuration": "waste_cnn-0.25",
+        "Macro F1": 0.6781146450920869,
+        "Seed SD": 0.030678219038698464,
+        "95% CI low": 0.6366599217393277,
+        "95% CI high": 0.7165212892691701
+      },
+      {
+        "Dataset": "trashnet",
+        "Configuration": "waste_cnn-0.5",
+        "Macro F1": 0.6706652391100424,
+        "Seed SD": 0.031341170428441645,
+        "95% CI low": 0.6285365661309349,
+        "95% CI high": 0.7106649336653839
+      },
+      {
+        "Dataset": "trashnet",
+        "Configuration": "mobilenet_v3_large_pretrained-0",
+        "Macro F1": 0.9332229460017208,
+        "Seed SD": 0.021263482333699606,
+        "95% CI low": 0.9112391167326638,
+        "95% CI high": 0.9518167979333318
+      },
+      {
+        "Dataset": "trashnet",
+        "Configuration": "mobilenet_v3_large_pretrained-0.1",
+        "Macro F1": 0.9220303557416113,
+        "Seed SD": 0.007028381783114821,
+        "95% CI low": 0.8968212307378057,
+        "95% CI high": 0.9446128051766794
+      },
+      {
+        "Dataset": "trashnet",
+        "Configuration": "mobilenet_v3_large_pretrained-0.25",
+        "Macro F1": 0.926760919933464,
+        "Seed SD": 0.011303119955286734,
+        "95% CI low": 0.9021795801842976,
+        "95% CI high": 0.9486581896404167
+      },
+      {
+        "Dataset": "trashnet",
+        "Configuration": "mobilenet_v3_large_pretrained-0.5",
+        "Macro F1": 0.9301336835007302,
+        "Seed SD": 0.010089289829357773,
+        "95% CI low": 0.9062913517030224,
+        "95% CI high": 0.9511330387643536
+      },
+      {
+        "Dataset": "trashnet",
+        "Configuration": "deployment",
+        "Macro F1": 0.9154652555896361,
+        "Seed SD": null,
+        "95% CI low": 0.8854353824795933,
+        "95% CI high": 0.9437136976395841
+      },
+      {
+        "Dataset": "realwaste",
+        "Configuration": "waste_cnn",
+        "Macro F1": 0.22609856906925552,
+        "Seed SD": 0.03871884514460809,
+        "95% CI low": 0.20594000465691403,
+        "95% CI high": 0.24625763145449683
+      },
+      {
+        "Dataset": "realwaste",
+        "Configuration": "mobilenet_v3_small_pretrained",
+        "Macro F1": 0.5104806992937031,
+        "Seed SD": 0.01093590144950373,
+        "95% CI low": 0.48180982599415223,
+        "95% CI high": 0.5369975131641402
+      },
+      {
+        "Dataset": "realwaste",
+        "Configuration": "mobilenet_v3_large_pretrained",
+        "Macro F1": 0.5745097179712602,
+        "Seed SD": 0.022470667109993903,
+        "95% CI low": 0.5447854017611901,
+        "95% CI high": 0.6017829176438291
+      },
+      {
+        "Dataset": "realwaste",
+        "Configuration": "efficientnet_b0_pretrained",
+        "Macro F1": 0.5192056876803427,
+        "Seed SD": 0.042535190289830424,
+        "95% CI low": 0.4910003507595451,
+        "95% CI high": 0.5459485948779771
+      },
+      {
+        "Dataset": "realwaste",
+        "Configuration": "mobilenet_v3_small_scratch",
+        "Macro F1": 0.06249902309752684,
+        "Seed SD": 0.025349906313929468,
+        "95% CI low": 0.058037241725879686,
+        "95% CI high": 0.06689492724730797
+      },
+      {
+        "Dataset": "realwaste",
+        "Configuration": "waste_cnn-0",
+        "Macro F1": 0.20980442093771814,
+        "Seed SD": 0.021589745327710817,
+        "95% CI low": 0.18844122875900418,
+        "95% CI high": 0.23200271760186317
+      },
+      {
+        "Dataset": "realwaste",
+        "Configuration": "waste_cnn-0.1",
+        "Macro F1": 0.31498513968670583,
+        "Seed SD": 0.04345263779347793,
+        "95% CI low": 0.2904143486487457,
+        "95% CI high": 0.33802445941752074
+      },
+      {
+        "Dataset": "realwaste",
+        "Configuration": "waste_cnn-0.25",
+        "Macro F1": 0.31540537593477297,
+        "Seed SD": 0.035566674704931175,
+        "95% CI low": 0.2922790880437861,
+        "95% CI high": 0.3366134274061011
+      },
+      {
+        "Dataset": "realwaste",
+        "Configuration": "waste_cnn-0.5",
+        "Macro F1": 0.3196705411931979,
+        "Seed SD": 0.037399352333081566,
+        "95% CI low": 0.2957901347331064,
+        "95% CI high": 0.34138587792366354
+      },
+      {
+        "Dataset": "realwaste",
+        "Configuration": "mobilenet_v3_large_pretrained-0",
+        "Macro F1": 0.5681790749508074,
+        "Seed SD": 0.026716395901462617,
+        "95% CI low": 0.5394567075068509,
+        "95% CI high": 0.5955430385022783
+      },
+      {
+        "Dataset": "realwaste",
+        "Configuration": "mobilenet_v3_large_pretrained-0.1",
+        "Macro F1": 0.7306593835544252,
+        "Seed SD": 0.020390341009795972,
+        "95% CI low": 0.7056284597216035,
+        "95% CI high": 0.7541741422408915
+      },
+      {
+        "Dataset": "realwaste",
+        "Configuration": "mobilenet_v3_large_pretrained-0.25",
+        "Macro F1": 0.7834598935261248,
+        "Seed SD": 0.034063448358445866,
+        "95% CI low": 0.7591765170945132,
+        "95% CI high": 0.8048568374060813
+      },
+      {
+        "Dataset": "realwaste",
+        "Configuration": "mobilenet_v3_large_pretrained-0.5",
+        "Macro F1": 0.7783484021366854,
+        "Seed SD": 0.0353585492363448,
+        "95% CI low": 0.7539981322833323,
+        "95% CI high": 0.7998997643581164
+      },
+      {
+        "Dataset": "realwaste",
+        "Configuration": "deployment",
+        "Macro F1": 0.8150307808252336,
+        "Seed SD": null,
+        "95% CI low": 0.7879136292875051,
+        "95% CI high": 0.8386742669073695
+      }
+    ],
+    "personal": null
+  },
+  "rejection": 0.24675324675324675,
+  "threshold": 0.49878698543175803,
+  "temperature": 1.3457413229591038
+}

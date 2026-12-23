@@ -1,0 +1,10 @@
+{
+  "source": "RealWaste, UCI Machine Learning Repository, validation examples resized and converted to PNG",
+  "ids": {
+    "cardboard": "012dae6c81f0043d8803045656451fae1f0377707080ee4919318e2cc38b2843",
+    "glass": "01c3d4cf510778d1be839721de35b32ad3e364bb6353d34099924007b53c1466",
+    "metal": "0120e87c9178bec883442e1e4e6e13e408ecc1ee1af35e37c9e9cda469f3023b",
+    "paper": "00fab465c7ad2b0a2087884728ec4fd964b5bfa918279ebf1a3c11da092b6f01",
+    "plastic": "010e37904a15cf17ab5618b8fe24ce08f568339d3bf202cf24f0625a4641e511"
+  }
+}

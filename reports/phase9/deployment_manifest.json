@@ -1,0 +1,505 @@
+{
+  "schema": 1,
+  "selected_candidate": "mobilenet_v3_large_pretrained-adapt-0.25",
+  "seed": 42,
+  "model_identifier": "mobilenet_v3_large_pretrained",
+  "architecture": "MobileNetV3-Large",
+  "adaptation_fraction": "0.25",
+  "target_training_images": 386,
+  "class_order": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic"
+  ],
+  "model_payload": {
+    "metadata": {
+      "model_id": "mobilenet_v3_large_pretrained",
+      "initialization": "imagenet",
+      "weight_id": "MobileNet_V3_Large_Weights.IMAGENET1K_V2",
+      "weight_url": "https://download.pytorch.org/models/mobilenet_v3_large-5c1a4163.pth",
+      "weight_sha256": "5c1a416349c4cf298f2a6a5e2600ed0ee55e604713578f5e74e6bc8bcaef7997",
+      "torchvision_version": "0.22.1+cu128",
+      "class_names": [
+        "cardboard",
+        "glass",
+        "metal",
+        "paper",
+        "plastic"
+      ],
+      "dropout_override": null
+    },
+    "backbone_frozen": false
+  },
+  "checkpoint": "experiments\\phase7\\phase7-4cdb89278a894afe900005762be56127\\best-epoch-003.pt",
+  "checkpoint_sha256": "cb4e357b4b39e804644be87bda5f641d57a06d8204d5f73f7b48b27b0ed7f911",
+  "parent_checkpoint": "experiments\\phase5a\\phase5a-8353f0c8a77847378954b85b4b1db4f8\\best-epoch-004.pt",
+  "parent_checkpoint_sha256": "0714e6b0013df9e1d5d53571657a504cc20afecb392efbee729c2855d9bb3410",
+  "config": {
+    "seed": 42,
+    "batch_size": 32,
+    "workers": 0,
+    "patience": 4,
+    "weight_decay": 0.0001,
+    "device": "cuda",
+    "amp": true,
+    "amp_initial_scale": 1024.0,
+    "strict_determinism": false,
+    "augment": true,
+    "threads": 2,
+    "loss": "cross_entropy",
+    "smoothing": 0.1,
+    "dropout": null,
+    "scheduler": {
+      "kind": "none"
+    },
+    "preprocessing_settings": {
+      "image_size": 224,
+      "padding": [
+        124,
+        116,
+        104
+      ],
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "batch_size": 32,
+      "workers": 0,
+      "seed": 42,
+      "geometry": {
+        "rotation": 15,
+        "flip_probability": 0.5,
+        "crop_min_side": 0.85
+      },
+      "color": {
+        "brightness": 0.2,
+        "contrast": 0.2,
+        "saturation": 0.15
+      },
+      "erasing": {
+        "probability": 0.25,
+        "area": [
+          0.02,
+          0.1
+        ],
+        "aspect": [
+          0.5,
+          2.0
+        ]
+      },
+      "clahe": {
+        "clip_limit": 2.0,
+        "tile_grid": [
+          8,
+          8
+        ]
+      },
+      "variants": {
+        "P0": {
+          "resize": "direct"
+        },
+        "P1": {
+          "resize": "letterbox"
+        },
+        "P2": {
+          "parents": [
+            "P0",
+            "P1"
+          ],
+          "operation": "geometry"
+        },
+        "P3": {
+          "parents": [
+            "P2"
+          ],
+          "operation": "color"
+        },
+        "P4": {
+          "parents": [
+            "P3"
+          ],
+          "operation": "erasing"
+        },
+        "P5": {
+          "parents": [
+            "P0",
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ],
+          "operation": "clahe"
+        }
+      }
+    },
+    "name": "phase7-mobilenet_v3_large_pretrained-42-0.25",
+    "category": "domain_adaptation",
+    "model": "mobilenet_v3_large_pretrained",
+    "initialization": "imagenet",
+    "preprocessing": [
+      "P1",
+      "P2"
+    ],
+    "train": {
+      "domain": "trashnet"
+    },
+    "validation": {
+      "trashnet": {},
+      "realwaste": {}
+    },
+    "monitor": "mean_macro_f1",
+    "schedule": [
+      {
+        "mode": "full",
+        "epochs": 3,
+        "backbone_lr": 0.0001,
+        "classifier_lr": 0.0001
+      }
+    ],
+    "adaptation": {
+      "fraction": "0.25",
+      "updates_per_epoch": 25,
+      "parent_path": "experiments\\phase5a\\phase5a-8353f0c8a77847378954b85b4b1db4f8\\best-epoch-004.pt",
+      "parent_sha256": "0714e6b0013df9e1d5d53571657a504cc20afecb392efbee729c2855d9bb3410"
+    }
+  },
+  "config_sha256": "f4823948378485eeb3520193ac10dff8ad61e866b6e08357b6cc385739323ae2",
+  "protocol_sha256": "c481630610633b90253674e413196a3b3483dfa4047d31f0823416b8ee4d5e82",
+  "dataset_checksums": {
+    "adaptation_subsets.json": "23bbbdb7ce52effdade22d4efdfe1ecfdd88f975f54a593f77f99b78e9191c72",
+    "duplicate_groups.json": "bfff0caaebf9885e849638ab8a34c9d19e20361c0126999d8d9cf0d86049bbd6",
+    "images.csv": "d8ef96ebd7fc10dfc7b2b2c5282efae94ab78abe02108e458ed25b4bae010350",
+    "sources.json": "d36a52524ad515c58c1190e535afd2187da70e32dd777a68e9e78992cc192a4e",
+    "splits.csv": "d53d4e137614056b539483fad72aa4d0116b4bed2176c0f775394bd736348e26"
+  },
+  "preprocessing_sha256": "7db3ee459aefaf5f19e5332ef11a0551f384f7d35b8ef382ce14fcafbe13d349",
+  "loss_sha256": "f89a3ae3313ad6d4e62159cbf98327d5439cb30e21910c3c7225efb9caccdd49",
+  "seed_42_validation_metrics": {
+    "trashnet": {
+      "samples": 359,
+      "loss": 0.18494221891768142,
+      "accuracy": 0.9387186629526463,
+      "macro_f1": 0.9379763185286775,
+      "weighted_f1": 0.9388832853706192,
+      "per_class": {
+        "cardboard": {
+          "precision": 1.0,
+          "recall": 0.9180327868852459,
+          "f1": 0.9572649572649573,
+          "support": 61
+        },
+        "glass": {
+          "precision": 0.8674698795180723,
+          "recall": 0.96,
+          "f1": 0.9113924050632911,
+          "support": 75
+        },
+        "metal": {
+          "precision": 0.9491525423728814,
+          "recall": 0.9032258064516129,
+          "f1": 0.9256198347107438,
+          "support": 62
+        },
+        "paper": {
+          "precision": 0.946236559139785,
+          "recall": 0.9887640449438202,
+          "f1": 0.967032967032967,
+          "support": 89
+        },
+        "plastic": {
+          "precision": 0.9558823529411765,
+          "recall": 0.9027777777777778,
+          "f1": 0.9285714285714286,
+          "support": 72
+        }
+      },
+      "confusion_matrix": [
+        [
+          56,
+          0,
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          72,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          5,
+          56,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          88,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          2,
+          65
+        ]
+      ]
+    },
+    "realwaste": {
+      "samples": 618,
+      "loss": 0.6022630086030003,
+      "accuracy": 0.8171521035598706,
+      "macro_f1": 0.8092810227268744,
+      "weighted_f1": 0.8167268133374912,
+      "per_class": {
+        "cardboard": {
+          "precision": 0.7666666666666667,
+          "recall": 0.75,
+          "f1": 0.7582417582417582,
+          "support": 92
+        },
+        "glass": {
+          "precision": 0.8375,
+          "recall": 0.7976190476190477,
+          "f1": 0.8170731707317073,
+          "support": 84
+        },
+        "metal": {
+          "precision": 0.7487179487179487,
+          "recall": 0.9240506329113924,
+          "f1": 0.8271954674220963,
+          "support": 158
+        },
+        "paper": {
+          "precision": 0.8888888888888888,
+          "recall": 0.72,
+          "f1": 0.7955801104972375,
+          "support": 100
+        },
+        "plastic": {
+          "precision": 0.877906976744186,
+          "recall": 0.8206521739130435,
+          "f1": 0.848314606741573,
+          "support": 184
+        }
+      },
+      "confusion_matrix": [
+        [
+          69,
+          0,
+          8,
+          8,
+          7
+        ],
+        [
+          1,
+          67,
+          9,
+          0,
+          7
+        ],
+        [
+          1,
+          4,
+          146,
+          1,
+          6
+        ],
+        [
+          14,
+          1,
+          12,
+          72,
+          1
+        ],
+        [
+          5,
+          8,
+          20,
+          0,
+          151
+        ]
+      ]
+    }
+  },
+  "three_seed_validation_macro_f1": {
+    "trashnet": {
+      "mean": 0.9429031171141334,
+      "sample_sd": 0.006665437685988645,
+      "ci95": [
+        0.9227009132416502,
+        0.9615002245548836
+      ]
+    },
+    "realwaste": {
+      "mean": 0.7740576739349262,
+      "sample_sd": 0.030697368857908233,
+      "ci95": [
+        0.7446544194802839,
+        0.8036290138113498
+      ]
+    }
+  },
+  "phase8_fp32_benchmark": {
+    "cpu_primary": {
+      "preprocess": {
+        "count": 900,
+        "mean_ms": 4.024250666666667,
+        "median_ms": 3.8043,
+        "p95_ms": 6.10896,
+        "sample_sd_ms": 1.3883259521528561,
+        "sequential_images_per_second": 248.49346694109178
+      },
+      "inference": {
+        "count": 900,
+        "mean_ms": 15.651069444444442,
+        "median_ms": 15.666450000000001,
+        "p95_ms": 17.9317,
+        "sample_sd_ms": 2.067124107795592,
+        "sequential_images_per_second": 63.89339741604453
+      },
+      "postprocess": {
+        "count": 900,
+        "mean_ms": 0.07304233333333333,
+        "median_ms": 0.0728,
+        "p95_ms": 0.09352499999999998,
+        "sample_sd_ms": 0.01211149524749709,
+        "sequential_images_per_second": 13690.690786621457
+      },
+      "end_to_end": {
+        "count": 900,
+        "mean_ms": 19.795465444444442,
+        "median_ms": 19.524900000000002,
+        "p95_ms": 23.281929999999996,
+        "sample_sd_ms": 2.2699133433439,
+        "sequential_images_per_second": 50.51661971811065
+      }
+    },
+    "cpu_secondary": {
+      "preprocess": {
+        "count": 900,
+        "mean_ms": 4.145030222222222,
+        "median_ms": 4.3993,
+        "p95_ms": 6.409054999999998,
+        "sample_sd_ms": 1.49894250146957,
+        "sequential_images_per_second": 241.2527644886224
+      },
+      "inference": {
+        "count": 900,
+        "mean_ms": 18.432358555555556,
+        "median_ms": 17.15765,
+        "p95_ms": 23.32781,
+        "sample_sd_ms": 4.737178510222424,
+        "sequential_images_per_second": 54.25241685625726
+      },
+      "postprocess": {
+        "count": 900,
+        "mean_ms": 0.07665333333333334,
+        "median_ms": 0.0648,
+        "p95_ms": 0.10900499999999991,
+        "sample_sd_ms": 0.047481311820455466,
+        "sequential_images_per_second": 13045.747086449817
+      },
+      "end_to_end": {
+        "count": 900,
+        "mean_ms": 22.744990333333334,
+        "median_ms": 21.6038,
+        "p95_ms": 28.961899999999954,
+        "sample_sd_ms": 5.493454457673993,
+        "sequential_images_per_second": 43.96572543424983
+      }
+    },
+    "cuda": {
+      "preprocess": {
+        "count": 900,
+        "mean_ms": 4.210773,
+        "median_ms": 4.09715,
+        "p95_ms": 6.330234999999999,
+        "sample_sd_ms": 1.427926240517368,
+        "sequential_images_per_second": 237.48608628391986
+      },
+      "inference": {
+        "count": 900,
+        "mean_ms": 9.579923888888887,
+        "median_ms": 9.38985,
+        "p95_ms": 11.815765,
+        "sample_sd_ms": 1.2341540823735766,
+        "sequential_images_per_second": 104.38496292855031
+      },
+      "postprocess": {
+        "count": 900,
+        "mean_ms": 0.2892535555555556,
+        "median_ms": 0.2732,
+        "p95_ms": 0.3823899999999999,
+        "sample_sd_ms": 0.12656587357743196,
+        "sequential_images_per_second": 3457.174443644599
+      },
+      "end_to_end": {
+        "count": 900,
+        "mean_ms": 14.316916555555556,
+        "median_ms": 14.16245,
+        "p95_ms": 17.917744999999996,
+        "sample_sd_ms": 2.2017791273040874,
+        "sequential_images_per_second": 69.84744208849625
+      }
+    }
+  },
+  "phase8_raw_benchmark_sha256": "fef507b230243eec73e8aa80ea13229d17f5b5b3a243b73e3bd3175b868ede81",
+  "weights_file": "deployment_weights.pt",
+  "weights_bytes": 17038863,
+  "weights_sha256": "daddbbfce0ba0a8eac009610d7b696945f5e0e2f5ab97e616a1805c07730feeb",
+  "rule": {
+    "primary_metric": "mean_realwaste_validation_macro_f1",
+    "require_primary_latency_target": true,
+    "macro_f1_margin": 0.01,
+    "relative_latency_margin": 0.05,
+    "prefer_smaller_model_within_latency_margin": true
+  },
+  "selection_trace": {
+    "primary_limit_ms": 100,
+    "eligible_ranked_by_realwaste_f1": [
+      "mobilenet_v3_large_pretrained-adapt-0.25",
+      "mobilenet_v3_large_pretrained-adapt-0.5",
+      "mobilenet_v3_large_pretrained-adapt-0.1",
+      "mobilenet_v3_large_pretrained",
+      "mobilenet_v3_large_pretrained-adapt-0",
+      "efficientnet_b0_pretrained",
+      "mobilenet_v3_small_pretrained",
+      "waste_cnn-adapt-0.5",
+      "waste_cnn-adapt-0.25",
+      "waste_cnn-adapt-0.1",
+      "waste_cnn",
+      "waste_cnn-adapt-0",
+      "mobilenet_v3_small_scratch"
+    ],
+    "excluded_by_latency": [],
+    "accuracy_shortlist_by_latency": [
+      "mobilenet_v3_large_pretrained-adapt-0.25",
+      "mobilenet_v3_large_pretrained-adapt-0.5"
+    ],
+    "weights_tiebreak_pool": [
+      "mobilenet_v3_large_pretrained-adapt-0.25"
+    ],
+    "selected": "mobilenet_v3_large_pretrained-adapt-0.25",
+    "best_realwaste_f1": 0.7740576739349262,
+    "minimum_shortlist_f1": 0.7640576739349262,
+    "fastest_shortlist_p95_ms": 23.281929999999996,
+    "maximum_tiebreak_p95_ms": 24.446026499999995
+  },
+  "selection_justification": "V3 latency filter, RealWaste F1 shortlist, then primary p95 and weights tolerance.",
+  "export_verification_file": "deployment_verification.json"
+}
